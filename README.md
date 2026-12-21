@@ -67,7 +67,7 @@ I work at the meeting point of **research** and **full-stack software developmen
 
 | N° | Year | Work | Venue | Status | Code |
 |---|------|------|-------|--------|------|
-| 8 | 2026 | **Near-Duplicate Leakage and Auto-Label Reliability in Image Datasets Assembled From Public Sources: An Audited Benchmark for Alpaca Detection** — 82% of a random test split had a training copy; size-matched and split-variance controls; open CC BY 4.0 benchmark of 517 photographs (Peru) *(co-author)* | *IEEE Access* · [Scimago Verified: Scopus Q1](https://www.scimagojr.com/journalsearch.php?q=21100374601&tip=sid&clean=0) | ![Accepted](https://img.shields.io/badge/Accepted-1565C0?style=flat-square) | [GitHub](https://github.com/Andre031222/data-integrity-vision-language-auto-labelling) |
+| 8 | 2026 | **Near-Duplicate Leakage and Auto-Label Reliability in Image Datasets Assembled From Public Sources: An Audited Benchmark for Alpaca Detection** — 82% of a random test split had a training copy; size-matched and split-variance controls; open CC BY 4.0 benchmark of 517 photographs (Peru) *(corresponding author)* | *IEEE Access* · [Scimago Verified: Scopus Q1](https://www.scimagojr.com/journalsearch.php?q=21100374601&tip=sid&clean=0) | ![Accepted](https://img.shields.io/badge/Accepted-1565C0?style=flat-square) | [GitHub](https://github.com/Andre031222/data-integrity-vision-language-auto-labelling) |
 
 <p>
   <img src="https://img.shields.io/badge/Under%20review-F59E0B?style=flat-square" alt="Under review">
