@@ -5,12 +5,7 @@
       "Vilca Solorzano"
     ],
     "portada": "Richar Andre Vilca Solorzano. Lake Titicaca and the Andes, drawn from real elevation data, with an Andean textile border.",
-    "frases": [
-      "Satellites and machine learning for the Andes",
-      "Software from the server to the screen",
-      "Open code, reproducible science"
-    ],
-    "lugar": "Researcher and developer in Puno, Peru, at 3,827 m",
+    "lugar": "Puno, Peru, at 3,827 m",
     "cifras": [
       "Published papers",
       "Book",
@@ -49,6 +44,137 @@
         "Average"
       ],
       "error": "Mean error in °C, less is better"
+    },
+    "lineas": [
+      [
+        "Research",
+        "machine learning and satellites"
+      ],
+      [
+        "Full-stack development",
+        "from the server to the screen"
+      ]
+    ],
+    "terminal": {
+      "titulo": "Andre's profile in a terminal: research and full-stack development, with a portrait made of characters",
+      "bloques": [
+        [
+          "andre@altiplano",
+          [
+            [
+              "Name",
+              "Richar Andre Vilca Solorzano"
+            ],
+            [
+              "Signs as",
+              "Vilca-Solorzano, R. A."
+            ],
+            [
+              "Laboratory",
+              "LaCima, FINESI, UNA Puno"
+            ]
+          ]
+        ],
+        [
+          "research",
+          [
+            [
+              "Topics",
+              "frost, glacial lakes, water, exoplanets"
+            ],
+            [
+              "Data",
+              "Sentinel-2, Landsat, NASA HLS"
+            ],
+            [
+              "Methods",
+              "machine learning, Bayesian"
+            ],
+            [
+              "Published",
+              "8 papers and 1 book"
+            ],
+            [
+              "Quartiles",
+              "1 Q1, 4 Q2, 3 Q3"
+            ],
+            [
+              "Authorship",
+              "3 as first author"
+            ]
+          ]
+        ],
+        [
+          "full-stack development",
+          [
+            [
+              "Languages",
+              "Rust, Java, C++, TypeScript"
+            ],
+            [
+              "Backend",
+              "Cero, Spring Boot, Express, Django"
+            ],
+            [
+              "Frontend",
+              "React, Next.js, Svelte"
+            ],
+            [
+              "Databases",
+              "PostgreSQL, MySQL, Redis"
+            ],
+            [
+              "Deployment",
+              "Debian, nginx, Docker"
+            ],
+            [
+              "Online",
+              "16 public systems"
+            ]
+          ]
+        ]
+      ]
+    },
+    "logros": {
+      "titulo": "Milestones: one Q1 paper, seven documents in Scopus, three as first author, one book with DOI, an original framework and 16 systems online",
+      "piezas": [
+        [
+          "diamante",
+          "Q1",
+          "First Q1",
+          "IEEE Access, 2026"
+        ],
+        [
+          "oro",
+          "7",
+          "In Scopus",
+          "indexed documents"
+        ],
+        [
+          "oro",
+          "3",
+          "First author",
+          "of 8 papers"
+        ],
+        [
+          "cobre",
+          "1",
+          "Book",
+          "with ISBN and DOI"
+        ],
+        [
+          "plata",
+          "Ce",
+          "Cero",
+          "own framework"
+        ],
+        [
+          "diamante",
+          "16",
+          "Online",
+          "public systems"
+        ]
+      ]
     }
   },
   "es": {
@@ -57,12 +183,7 @@
       "Vilca Solorzano"
     ],
     "portada": "Richar Andre Vilca Solorzano. El lago Titicaca y los Andes, dibujados con datos reales de elevación, y un borde de tejido andino.",
-    "frases": [
-      "Satélites y aprendizaje automático para los Andes",
-      "Software del servidor a la pantalla",
-      "Código abierto y ciencia reproducible"
-    ],
-    "lugar": "Investigador y desarrollador en Puno, Perú, a 3827 m",
+    "lugar": "Puno, Perú, a 3827 m",
     "cifras": [
       "Artículos publicados",
       "Libro",
@@ -101,6 +222,137 @@
         "Promedio"
       ],
       "error": "Error medio en °C, menos es mejor"
+    },
+    "lineas": [
+      [
+        "Investigación",
+        "aprendizaje automático y satélites"
+      ],
+      [
+        "Desarrollo full stack",
+        "del servidor a la pantalla"
+      ]
+    ],
+    "terminal": {
+      "titulo": "Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato hecho de caracteres",
+      "bloques": [
+        [
+          "andre@altiplano",
+          [
+            [
+              "Nombre",
+              "Richar Andre Vilca Solorzano"
+            ],
+            [
+              "Firma",
+              "Vilca-Solorzano, R. A."
+            ],
+            [
+              "Laboratorio",
+              "LaCima, FINESI, UNA Puno"
+            ]
+          ]
+        ],
+        [
+          "investigación",
+          [
+            [
+              "Temas",
+              "heladas, lagunas, agua, exoplanetas"
+            ],
+            [
+              "Datos",
+              "Sentinel-2, Landsat, NASA HLS"
+            ],
+            [
+              "Métodos",
+              "aprendizaje automático, bayesiano"
+            ],
+            [
+              "Publicado",
+              "8 artículos y 1 libro"
+            ],
+            [
+              "Cuartiles",
+              "1 Q1, 4 Q2, 3 Q3"
+            ],
+            [
+              "Autoría",
+              "3 como primer autor"
+            ]
+          ]
+        ],
+        [
+          "desarrollo full stack",
+          [
+            [
+              "Lenguajes",
+              "Rust, Java, C++, TypeScript"
+            ],
+            [
+              "Servidor",
+              "Cero, Spring Boot, Express, Django"
+            ],
+            [
+              "Interfaz",
+              "React, Next.js, Svelte"
+            ],
+            [
+              "Base de datos",
+              "PostgreSQL, MySQL, Redis"
+            ],
+            [
+              "Despliegue",
+              "Debian, nginx, Docker"
+            ],
+            [
+              "En línea",
+              "16 sistemas públicos"
+            ]
+          ]
+        ]
+      ]
+    },
+    "logros": {
+      "titulo": "Logros: un artículo Q1, siete documentos en Scopus, tres como primer autor, un libro con DOI, un framework propio y 16 sistemas en línea",
+      "piezas": [
+        [
+          "diamante",
+          "Q1",
+          "Primer Q1",
+          "IEEE Access, 2026"
+        ],
+        [
+          "oro",
+          "7",
+          "En Scopus",
+          "documentos indexados"
+        ],
+        [
+          "oro",
+          "3",
+          "Primer autor",
+          "de 8 artículos"
+        ],
+        [
+          "cobre",
+          "1",
+          "Libro",
+          "con ISBN y DOI"
+        ],
+        [
+          "plata",
+          "Ce",
+          "Cero",
+          "framework propio"
+        ],
+        [
+          "diamante",
+          "16",
+          "En línea",
+          "sistemas públicos"
+        ]
+      ]
     }
   },
   "proyectos": {

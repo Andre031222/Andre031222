@@ -33,3 +33,10 @@ Los textos de la portada están en `herramientas/textos.json`, sus cifras en la 
 ## Al publicarse un artículo
 
 Pasar su fila a la tabla de publicados en los dos README, cambiar la insignia y actualizar las cifras en la función `portada`.
+
+## Terminal, logros y calendario
+
+- `terminal-*`: ficha con las dos líneas de trabajo. Los datos están en `herramientas/textos.json`, clave `terminal`, y el retrato de caracteres en `herramientas/retrato.json`, con una versión para cada tema.
+- `logros-*`: medallas propias, en `herramientas/textos.json`, clave `logros`. No son los logros de GitHub, que los otorga la plataforma.
+- `calendario-*`: relieve de las contribuciones del último año. Lo dibuja `.github/scripts/stats.py` cada día.
+- `herramientas/mono.woff2`: recorte de JetBrains Mono, con licencia SIL Open Font License 1.1.

@@ -14,14 +14,20 @@
 <a href="https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=414027"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/boton-cti-en-dark.svg"><img src="imagenes/boton-cti-en-light.svg" height="38" alt="CTI Vitae"></picture></a>
 </p>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/terminal-en-dark.svg"><img src="imagenes/terminal-en-light.svg" width="100%" alt="Andre's profile in a terminal: research and full-stack development, with a portrait made of characters"></picture>
+
 I study the climate, water and farmland of the Altiplano with satellite data, and I build the software that brings those results to people. I work with LaCima and the Faculty of Statistical and Computer Engineering (FINESI) of the [Universidad Nacional del Altiplano](https://web.unap.edu.pe/), in Puno. In papers I sign as **Richar Andre Vilca-Solorzano**.
 
 I am looking for a **master's or direct PhD** where I can continue this work.
 
 - **Research:** machine learning on `Sentinel-2`, `Landsat` and `NASA` data for frost, glacial-lake floods, water quality and astrophysics, with open, reproducible code
-- **Software:** institutional systems from end to end: backend, frontend, database and server
+- **Full-stack development:** institutional systems from end to end: backend, frontend, database and server
 - **Main languages:** `Rust`, `Java`, `C++`, `Node.js` and `TypeScript`, with backends in Spring Boot, Jakarta EE, .NET, Express, Django and Laravel
 - **Desktop and device tools** that run on `macOS`, `Linux` and `Windows`
+
+## Milestones
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-en-dark.svg"><img src="imagenes/logros-en-light.svg" width="100%" alt="Milestones: one Q1 paper, seven documents in Scopus, three as first author, one book with DOI, an original framework and 16 systems online"></picture>
 
 ## What I have found
 
@@ -48,7 +54,13 @@ Move and filter these results at **[ginit.dev](https://ginit.dev)**.
 
 | Date | Book | Publisher | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|---|
-| Dec 2026 | **Firma con tarjeta inteligente DNIe y vinculación de dominio en el Perú**<br>Digital signatures with the Peruvian electronic ID card, in Spanish *(co-author)* | Fondo Editorial, Universidad Nacional Micaela Bastidas de Apurímac, ISBN 9786124689086 | <a href="https://doi.org/10.57166/libro.n3.2026"><img src="imagenes/insignia-publicado-en.svg" height="26" alt="Published"></a> |
+| Dec 2026 | **[Firma con tarjeta inteligente DNIe y vinculación de dominio en el Perú](https://fondoeditorial.unamba.edu.pe/catalogolibros/catalog/book/11)**<br>Ramiro Pedro Laura Murillo, Ecler Mamani Vilca, **Richar Andre Vilca Solorzano**, Kely Segundo Villa *(co-author)* | Fondo Editorial, Universidad Nacional Micaela Bastidas de Apurímac<br>ISBN 978-612-46890-8-6<br>DOI [10.57166/libro.n3.2026](https://doi.org/10.57166/libro.n3.2026) | <a href="https://doi.org/10.57166/libro.n3.2026"><img src="imagenes/insignia-publicado-en.svg" height="26" alt="Published"></a> |
+
+Why Peruvians use the electronic ID card to sign documents but hardly ever to log in to websites, and what it would take to change that.
+
+- **Field study:** 140 professionals surveyed in four regions and nine experts interviewed. 73.6% know the signature, 25.7% have used it and only 5.7% have used the card to log in.
+- **Software:** DNIe-SignAnywhere, a desktop client for Windows, macOS and Linux that works with web applications. It passed 12 of 13 security tests, signs in 1.94 s and scored 76.2 in usability (SUS).
+- **Open access**, in Spanish, under CC BY-NC-SA 4.0. Related tool: [SignAnywhere](https://signanywhere.ginit.dev).
 
 ## Under review
 
@@ -136,6 +148,8 @@ Move and filter these results at **[ginit.dev](https://ginit.dev)**.
 ## Activity
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Andre031222/Andre031222/output/actividad-en-dark.svg"><img src="https://raw.githubusercontent.com/Andre031222/Andre031222/output/actividad-en-light.svg" width="100%" alt="Contributions, commits, public repositories and languages"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Andre031222/Andre031222/output/calendario-en-dark.svg"><img src="https://raw.githubusercontent.com/Andre031222/Andre031222/output/calendario-en-light.svg" width="100%" alt="Contribution calendar in relief"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Andre031222/Andre031222/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/Andre031222/Andre031222/output/snake-light.svg" width="100%" alt="A snake eating the contribution calendar"></picture>
 

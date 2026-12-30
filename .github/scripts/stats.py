@@ -10,7 +10,7 @@ query($login: String!, $cursor: String) {
     contributionsCollection {
       totalCommitContributions restrictedContributionsCount
       totalPullRequestContributions totalIssueContributions
-      contributionCalendar { totalContributions }
+      contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } }
     }
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $cursor, privacy: PUBLIC) {
       totalCount
@@ -54,12 +54,12 @@ for r in repos:
         langs[n] = (size + e["size"], color)
 
 TEMAS = {
-    "dark": {"panel": "#101015", "borde": "#2c2b33", "texto": "#ffffff", "tenue": "#b4b1bb", "tonos": ["#ffc20e", "#ff5a36", "#7385ff"]},
-    "light": {"panel": "#fffaf0", "borde": "#e2d5bf", "texto": "#15171e", "tenue": "#5d5a55", "tonos": ["#c25a00", "#c8371b", "#2338d6"]},
+    "dark": {"panel": "#101015", "borde": "#2c2b33", "texto": "#ffffff", "tenue": "#b4b1bb", "tonos": ["#ffc20e", "#ff5a36", "#7385ff"], "suelo": "#1c1b22", "bajo": "#7a3b12", "alto": "#ffc20e"},
+    "light": {"panel": "#fffaf0", "borde": "#e2d5bf", "texto": "#15171e", "tenue": "#5d5a55", "tonos": ["#c25a00", "#c8371b", "#2338d6"], "suelo": "#efe6d5", "bajo": "#f0a878", "alto": "#c8371b"},
 }
 IDIOMAS = {
-    "en": ["contributions in the last year", "commits, private work included", "public repositories", "Code by language, public repositories"],
-    "es": ["contribuciones en el último año", "commits, con el trabajo privado", "repositorios públicos", "Código por lenguaje, repositorios públicos"],
+    "en": ["contributions in the last year", "commits, private work included", "public repositories", "Code by language, public repositories", "A year of work, day by day", "best day"],
+    "es": ["contribuciones en el último año", "commits, con el trabajo privado", "repositorios públicos", "Código por lenguaje, repositorios públicos", "Un año de trabajo, día por día", "mejor día"],
 }
 LETRA = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 ESTILO = ("@keyframes crece{from{transform:scaleX(0)}}@keyframes sube{from{opacity:0;transform:translateY(12px)}}"
@@ -68,6 +68,34 @@ cifras = [cc["contributionCalendar"]["totalContributions"], cc["totalCommitContr
 top = sorted(langs.items(), key=lambda par: -par[1][0])[:7]
 total = sum(size for _, (size, _) in langs.items()) or 1
 visible = sum(size for _, (size, _) in top) or 1
+
+semanas = [[d["contributionCount"] for d in s["contributionDays"]] for s in cc["contributionCalendar"]["weeks"]]
+maximo = max(max(s) for s in semanas) or 1
+
+
+def mezcla(a, b, t):
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02x}" for i in (1, 3, 5))
+
+
+def calendario(c, textos):
+    dibujo = (f'<rect x="1" y="1" width="1198" height="498" rx="16" fill="{c["panel"]}" stroke="{c["borde"]}" stroke-width="1.5"/>'
+              f'<text x="26" y="44" font-size="22" font-weight="700" fill="{c["texto"]}">{textos[4]}</text>'
+              f'<text x="1174" y="44" font-size="20" text-anchor="end" fill="{c["tenue"]}">{textos[5]}: {maximo}</text>')
+    for i, semana in enumerate(semanas):
+        for j, valor in enumerate(semana):
+            x, y = 150 + i * 18.4 - j * 14, 150 + i * 4.6 + j * 11
+            fuerza = (valor / maximo) ** .5
+            h = 3 + 88 * fuerza if valor else 2
+            techo = mezcla(c["bajo"], c["alto"], fuerza) if valor else c["suelo"]
+            izq, der = mezcla(techo, "#000000", .38), mezcla(techo, "#000000", .2)
+            a, b = (x + 16.4, y + 4.1), (x - 12, y + 9.4)
+            d = (a[0] - 12, a[1] + 9.4)
+            p = lambda *v: "L".join(f"{q[0]:.1f} {q[1]:.1f}" for q in v)
+            sube = lambda q: (q[0], q[1] - h)
+            dibujo += (f'<g class="c" style="animation-delay:{i * .025:.2f}s"><path fill="{techo}" d="M{p(sube((x, y)), sube(a), sube(d), sube(b))}Z"/>'
+                       f'<path fill="{izq}" d="M{p(sube(b), sube(d), d, b)}Z"/><path fill="{der}" d="M{p(sube(d), sube(a), a, d)}Z"/></g>')
+    return dibujo
+
 
 for tema, c in TEMAS.items():
     for idioma, textos in IDIOMAS.items():
@@ -96,4 +124,7 @@ for tema, c in TEMAS.items():
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="{textos[0]}" '
                f'font-family="{LETRA}"><style>{ESTILO}</style>{cuerpo}</svg>')
         open(os.path.join(OUT, f"actividad-{idioma}-{tema}.svg"), "w").write(svg)
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="{textos[4]}" font-family="{LETRA}">'
+               f'<style>@keyframes nace{{from{{opacity:0;transform:translateY(14px)}}}}.c{{animation:nace .6s ease-out both}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>{calendario(c, textos)}</svg>')
+        open(os.path.join(OUT, f"calendario-{idioma}-{tema}.svg"), "w").write(svg)
 print("ok", len(repos), "repos")

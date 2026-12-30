@@ -14,14 +14,20 @@
 <a href="https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=414027"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/boton-cti-es-dark.svg"><img src="imagenes/boton-cti-es-light.svg" height="38" alt="CTI Vitae"></picture></a>
 </p>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/terminal-es-dark.svg"><img src="imagenes/terminal-es-light.svg" width="100%" alt="Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato hecho de caracteres"></picture>
+
 Estudio el clima, el agua y el campo del Altiplano con datos de satélite, y construyo el software que lleva esos resultados a las personas. Trabajo con LaCima y la Facultad de Ingeniería Estadística e Informática (FINESI) de la [Universidad Nacional del Altiplano](https://web.unap.edu.pe/), en Puno. En los artículos firmo como **Richar Andre Vilca-Solorzano**.
 
 Busco una **maestría o un doctorado directo** donde continuar este trabajo.
 
 - **Investigación:** aprendizaje automático con datos de `Sentinel-2`, `Landsat` y `NASA` sobre heladas, desbordes de lagunas glaciares, calidad del agua y astrofísica, con código abierto y reproducible
-- **Software:** sistemas institucionales completos: servidor, interfaz, base de datos e infraestructura
+- **Desarrollo full stack:** sistemas institucionales completos: servidor, interfaz, base de datos e infraestructura
 - **Lenguajes principales:** `Rust`, `Java`, `C++`, `Node.js` y `TypeScript`, con servidores en Spring Boot, Jakarta EE, .NET, Express, Django y Laravel
 - **Herramientas de escritorio y para dispositivos** en `macOS`, `Linux` y `Windows`
+
+## Logros
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-es-dark.svg"><img src="imagenes/logros-es-light.svg" width="100%" alt="Logros: un artículo Q1, siete documentos en Scopus, tres como primer autor, un libro con DOI, un framework propio y 16 sistemas en línea"></picture>
 
 ## Lo que he encontrado
 
@@ -48,7 +54,13 @@ Mueve y filtra estos resultados en **[ginit.dev](https://ginit.dev)**.
 
 | Fecha | Libro | Editorial | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estado&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|---|
-| Dic 2026 | **Firma con tarjeta inteligente DNIe y vinculación de dominio en el Perú**<br>La firma digital con el DNI electrónico y su vínculo con el sitio web que la pide *(coautor)* | Fondo Editorial, Universidad Nacional Micaela Bastidas de Apurímac, ISBN 9786124689086 | <a href="https://doi.org/10.57166/libro.n3.2026"><img src="imagenes/insignia-publicado-es.svg" height="26" alt="Publicado"></a> |
+| Dic 2026 | **[Firma con tarjeta inteligente DNIe y vinculación de dominio en el Perú](https://fondoeditorial.unamba.edu.pe/catalogolibros/catalog/book/11)**<br>Ramiro Pedro Laura Murillo, Ecler Mamani Vilca, **Richar Andre Vilca Solorzano**, Kely Segundo Villa *(coautor)* | Fondo Editorial, Universidad Nacional Micaela Bastidas de Apurímac<br>ISBN 978-612-46890-8-6<br>DOI [10.57166/libro.n3.2026](https://doi.org/10.57166/libro.n3.2026) | <a href="https://doi.org/10.57166/libro.n3.2026"><img src="imagenes/insignia-publicado-es.svg" height="26" alt="Publicado"></a> |
+
+Por qué en el Perú se usa el DNI electrónico para firmar documentos y casi nunca para entrar a una web, y qué haría falta para cambiarlo.
+
+- **Estudio de campo:** 140 profesionales encuestados en cuatro regiones y nueve expertos entrevistados. El 73,6 % conoce la firma, el 25,7 % la ha usado y solo el 5,7 % ha usado la tarjeta para entrar a una web.
+- **Software:** DNIe-SignAnywhere, un cliente de escritorio para Windows, macOS y Linux que funciona con aplicaciones web. Superó 12 de 13 pruebas de seguridad, firma en 1,94 s y obtuvo 76,2 puntos de usabilidad (SUS).
+- **Acceso abierto**, en español, con licencia CC BY-NC-SA 4.0. Herramienta relacionada: [SignAnywhere](https://signanywhere.ginit.dev).
 
 ## En revisión
 
@@ -136,6 +148,8 @@ Mueve y filtra estos resultados en **[ginit.dev](https://ginit.dev)**.
 ## Actividad
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Andre031222/Andre031222/output/actividad-es-dark.svg"><img src="https://raw.githubusercontent.com/Andre031222/Andre031222/output/actividad-es-light.svg" width="100%" alt="Contribuciones, commits, repositorios públicos y lenguajes"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Andre031222/Andre031222/output/calendario-es-dark.svg"><img src="https://raw.githubusercontent.com/Andre031222/Andre031222/output/calendario-es-light.svg" width="100%" alt="Calendario de contribuciones en relieve"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Andre031222/Andre031222/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/Andre031222/Andre031222/output/snake-light.svg" width="100%" alt="Una serpiente que recorre el calendario de contribuciones"></picture>
 
