@@ -218,7 +218,7 @@ def terminal(tema, idioma):
     noche = tema == "dark"
     dibujo += (f'<g clip-path="url(#visor)"><rect x="24" y="70" width="496" height="606" fill="url(#fondo)"/><g fill="none" stroke="#ffc20e" opacity="{.5 if noche else .9}"><circle cx="272" cy="300" r="222" stroke-width="1.500" stroke-dasharray="3 9"/><circle cx="272" cy="300" r="240" stroke-width="3" stroke-dasharray="150 227"/></g>'
                f'<image href="data:image/webp;base64,{RETRATO}" x="24" y="70" width="496" height="606"/><rect x="24" y="70" width="496" height="606" fill="url(#lineas)"/>'
-               '<rect class="lee" x="24" y="10" width="496" height="60" fill="url(#pasada)"/></g>'
+               '<g class="lee"><rect x="24" y="-40" width="496" height="110" fill="url(#pasada)"/><rect x="24" y="64" width="496" height="12" fill="#ff1428" opacity=".35"/><rect x="24" y="68.500" width="496" height="3" fill="#ff2a3c"/></g></g>'
                f'<path d="M24 100V70H54M490 70H520V100M520 646V676H490M54 676H24V646" fill="none" stroke="{c["amarillo"]}" stroke-width="3"/>')
     y, hasta = 84, 1170
     for n, (titulo, pares) in enumerate(t["bloques"]):
@@ -235,10 +235,10 @@ def terminal(tema, idioma):
     dibujo += f'<rect class="cursor" x="556" y="{y - 26}" width="10" height="20" fill="{c["amarillo"]}"/>'
     defs = (f'<radialGradient id="fondo" cy=".4"><stop offset="0" stop-color="{"#2338d6" if noche else "#ffe3a0"}" stop-opacity="{.55 if noche else 1}"/><stop offset="1" stop-color="{"#0a0e3a" if noche else "#f7e3bd"}" stop-opacity="{.35 if noche else .5}"/></radialGradient>'
             '<pattern id="lineas" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.300" fill="#050507" opacity=".26"/></pattern>'
-            '<linearGradient id="pasada" x2="0" y2="1"><stop offset="0" stop-color="#ffc20e" stop-opacity="0"/><stop offset="1" stop-color="#ffc20e" stop-opacity=".45"/></linearGradient>'
+            '<linearGradient id="pasada" x2="0" y2="1"><stop offset="0" stop-color="#ff1428" stop-opacity="0"/><stop offset="1" stop-color="#ff1428" stop-opacity=".5"/></linearGradient>'
             '<clipPath id="visor"><rect x="24" y="70" width="496" height="606"/></clipPath>')
     guardar(f"terminal-{idioma}", tema, ancho, alto, t["titulo"], dibujo, defs,
-            "@keyframes lee{0%{transform:translateY(0)}60%,100%{transform:translateY(660px)}}@keyframes late{50%{opacity:0}}.lee{animation:lee 7s linear infinite}.cursor{animation:late 1.200s steps(1) infinite}")
+            "@keyframes lee{0%{transform:translateY(0)}70%,100%{transform:translateY(730px)}}@keyframes late{50%{opacity:0}}.lee{animation:lee 7s linear infinite}.cursor{animation:late 1.200s steps(1) infinite}")
 
 
 def logros(tema, idioma):
@@ -301,10 +301,12 @@ def botones(tema, idioma):
         tinta = "#15171e" if principal else c["texto"]
         color = tinta if principal else (marca(clave, tema) if clave in COLORES else c["rojo"])
         dibujo = {"web": MIRA, "investigacion": SOBRE, "personal": SOBRE, "cti": FICHA}.get(clave) or ICONOS[clave]
-        ancho = round(medir(nombre, 17, MEDIA)) + 62
-        cuerpo = (f'<rect x="1" y="1" width="{ancho - 2}" height="42" rx="21" fill="{"#ffc20e" if principal else c["panel"]}" stroke="{"#ffc20e" if principal else c["borde"]}" stroke-width="1.500"/>'
-                  f'<path transform="translate(17 12.500) scale(.79)" fill="{color}" fill-rule="evenodd" d="{dibujo}"/>' + texto(nombre, 45, 28, 17, tinta, MEDIA))
-        guardar(f"boton-{clave}-{idioma}", tema, ancho, 44, nombre, cuerpo)
+        ancho, alto = 300, 50
+        borde = "#ffc20e" if principal else c["borde"]
+        cuerpo = (f'<rect x="1" y="1" width="{ancho - 2}" height="{alto - 2}" rx="12" fill="{"#ffc20e" if principal else c["panel"]}" stroke="{borde}" stroke-width="1.500"/>'
+                  f'<path d="M52 13V37" stroke="{tinta if principal else c["borde"]}" stroke-width="1.500" opacity="{.35 if principal else 1}"/>'
+                  f'<path transform="translate(16.500 15) scale(.84)" fill="{color}" fill-rule="evenodd" d="{dibujo}"/>' + texto(nombre, 68, 31.5, 18, tinta, MEDIA))
+        guardar(f"boton-{clave}-{idioma}", tema, ancho, alto, nombre, cuerpo)
 
 
 def idiomas(tema):
