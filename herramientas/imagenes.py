@@ -404,16 +404,6 @@ def botones(tema, idioma):
         guardar(f"boton-{clave}-{idioma}", tema, ancho, alto, nombre, cuerpo)
 
 
-def idiomas(tema):
-    c = TEMAS[tema]
-    for actual in ("en", "es"):
-        for clave, nombre in (("en", "English"), ("es", "Español")):
-            activo = actual == clave
-            cuerpo = (f'<rect x="1" y="1" width="98" height="34" rx="17" fill="{c["texto"] if activo else c["panel"]}" stroke="{c["texto"] if activo else c["borde"]}" stroke-width="1.500"/>'
-                      + texto(nombre, 50, 23.500, 16, c["fondo"] if activo else c["texto"], MEDIA, ancla="m"))
-            guardar(f"idioma-{clave}-{'si' if activo else 'no'}", tema, 100, 36, nombre, cuerpo)
-
-
 def proyectos(tema, idioma):
     c = TEMAS[tema]
     for clave, p in TEXTOS["proyectos"].items():
@@ -492,7 +482,7 @@ def sello(clave, d, dibujos):
               f'<g clip-path="url(#k)"><rect width="{corte + 10}" height="34" fill="url(#m)"/>{facetas}<path class="brillo" d="M-46 34L-26 0H2L-18 34Z" fill="url(#b)"/></g>'
               f'<rect x="1" y="1" width="{ancho - 2}" height="32" rx="9" fill="none" stroke="{m[1]}" stroke-width="1.500"/>'
               + dibujos[d["icono"]].replace("{t}", m[4]) + texto(d["sello"], 33, 24, 20, m[4], GRUESA) + texto(d["es"], corte + 12, 22.500, 15, m[0], MEDIA))
-    for idioma in ("en", "es"):
+    for idioma in ("es",):
         guardar(f"insignia-{clave}", idioma, ancho, 34, f'Scopus {d["sello"]}', cuerpo, defs,
                 f"@keyframes pasa{{0%,55%{{transform:translateX(0)}}85%,100%{{transform:translateX({corte + 60}px)}}}}.brillo{{animation:pasa {5 if d['metal'] != 'diamante' else 3.5}s ease-in-out infinite}}")
 
@@ -509,7 +499,7 @@ def insignias():
             sello(clave, d, dibujos)
             continue
         m = METALES[d["metal"]]
-        for idioma in ("en", "es"):
+        for idioma in ("es",):
             ancho = round(medir(d[idioma], 15.500, MEDIA)) + 47
             defs = (f'<linearGradient id="m" x2="1" y2="1"><stop offset="0" stop-color="{m[0]}"/><stop offset=".45" stop-color="{m[1]}"/><stop offset=".6" stop-color="{m[2]}"/><stop offset="1" stop-color="{m[3] if d["metal"] != "diamante" else "#a9e6f7"}"/></linearGradient>'
                     '<linearGradient id="b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
@@ -525,8 +515,7 @@ def insignias():
 
 os.makedirs(DESTINO, exist_ok=True)
 for tema in TEMAS:
-    idiomas(tema)
-    for idioma in ("en", "es"):
+    for idioma in ("es",):
         portada(tema, idioma)
         terminal(tema, idioma)
         logros(tema, idioma)

@@ -1,10 +1,10 @@
 # Imágenes del perfil
 
-Cada imagen tiene una versión `dark` y otra `light`, en inglés (`en`) y en español (`es`). El README usa `<picture>` y GitHub elige según el tema del visitante. El idioma se cambia con los botones de arriba, que llevan de `README.md` a `README.es.md`.
+Cada imagen tiene una versión `dark` y otra `light`, con los textos en español. El README usa `<picture>` y GitHub elige según el tema del visitante.
 
 | Imagen | Quién la crea | Cuándo |
 |---|---|---|
-| `portada`, `boton`, `idioma`, `resultados`, `pila`, `proyecto` e `insignia`, en `imagenes/` | `herramientas/imagenes.py` | A mano, si cambia el diseño o un texto |
+| `portada`, `boton`, `resultados`, `pila`, `proyecto` e `insignia`, en `imagenes/` | `herramientas/imagenes.py` | A mano, si cambia el diseño o un texto |
 | `actividad-*.svg` | `.github/scripts/stats.py` | Cada día, en la rama `output` |
 | `snake-*.svg` | Platane/snk | Cada día, en la rama `output` |
 
@@ -32,7 +32,7 @@ Los textos de la portada están en `herramientas/textos.json`, los colores de ma
 
 ## Al publicarse un artículo
 
-Pasar su fila a la tabla de publicados en los dos README, cambiar la insignia y actualizar las cifras de la ficha y los logros en `herramientas/textos.json`.
+Pasar su fila a la tabla de publicados en `README.md`, cambiar la insignia y actualizar las cifras de la ficha y los logros en `herramientas/textos.json`.
 
 ## Terminal, logros y calendario
 

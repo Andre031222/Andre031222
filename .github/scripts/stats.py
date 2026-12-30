@@ -58,7 +58,6 @@ TEMAS = {
     "light": {"panel": "#fffaf0", "borde": "#e2d5bf", "texto": "#15171e", "tenue": "#5d5a55", "tonos": ["#c25a00", "#c8371b", "#2338d6"], "suelo": "#e4e8f8", "bajo": "#9fb0fa", "alto": "#1226c4", "cumbre": "#e87a16"},
 }
 IDIOMAS = {
-    "en": ["contributions in the last year", "commits, private work included", "public repositories", "Code by language, public repositories", "A year of work, day by day", "best day"],
     "es": ["contribuciones en el último año", "commits, con el trabajo privado", "repositorios públicos", "Código por lenguaje, repositorios públicos", "Un año de trabajo, día por día", "mejor día"],
 }
 LETRA = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
