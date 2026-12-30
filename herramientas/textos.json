@@ -56,7 +56,7 @@
       ]
     ],
     "terminal": {
-      "titulo": "Andre's profile in a terminal: research and full-stack development, with a portrait made of characters",
+      "titulo": "Andre's profile in a terminal: research and full-stack development, with his portrait in blue and gold",
       "bloques": [
         [
           "andre@altiplano",
@@ -136,43 +136,65 @@
       ]
     },
     "logros": {
-      "titulo": "Milestones: one Q1 paper, seven documents in Scopus, three as first author, one book with DOI, an original framework and 16 systems online",
-      "piezas": [
+      "titulo": "Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: 16 systems online, two original frameworks, five open-source projects and five systems for UNA Puno.",
+      "grupos": [
         [
-          "diamante",
-          "Q1",
-          "First Q1",
-          "IEEE Access, 2026"
+          "Research",
+          [
+            [
+              "diamante",
+              "Q1",
+              "First Q1",
+              "IEEE Access"
+            ],
+            [
+              "oro",
+              "7",
+              "In Scopus",
+              "documents"
+            ],
+            [
+              "oro",
+              "3",
+              "First author",
+              "of 8 papers"
+            ],
+            [
+              "cobre",
+              "1",
+              "Book",
+              "ISBN and DOI"
+            ]
+          ]
         ],
         [
-          "oro",
-          "7",
-          "In Scopus",
-          "indexed documents"
-        ],
-        [
-          "oro",
-          "3",
-          "First author",
-          "of 8 papers"
-        ],
-        [
-          "cobre",
-          "1",
-          "Book",
-          "with ISBN and DOI"
-        ],
-        [
-          "plata",
-          "Ce",
-          "Cero",
-          "own framework"
-        ],
-        [
-          "diamante",
-          "16",
-          "Online",
-          "public systems"
+          "Full-stack development",
+          [
+            [
+              "diamante",
+              "16",
+              "Online",
+              "systems"
+            ],
+            [
+              "oro",
+              "2",
+              "Frameworks",
+              "Cero and JxMVC"
+            ],
+            [
+              "oro",
+              "5",
+              "Open source",
+              "public code"
+            ],
+            [
+              "cobre",
+              "5",
+              "UNA Puno",
+              "systems in use"
+            ]
+          ]
         ]
       ]
     }
@@ -234,7 +256,7 @@
       ]
     ],
     "terminal": {
-      "titulo": "Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato hecho de caracteres",
+      "titulo": "Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato en azul y dorado",
       "bloques": [
         [
           "andre@altiplano",
@@ -314,43 +336,65 @@
       ]
     },
     "logros": {
-      "titulo": "Logros: un artículo Q1, siete documentos en Scopus, tres como primer autor, un libro con DOI, un framework propio y 16 sistemas en línea",
-      "piezas": [
+      "titulo": "Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, cinco proyectos de código abierto y cinco sistemas para la UNA Puno.",
+      "grupos": [
         [
-          "diamante",
-          "Q1",
-          "Primer Q1",
-          "IEEE Access, 2026"
+          "Investigación",
+          [
+            [
+              "diamante",
+              "Q1",
+              "Primer Q1",
+              "IEEE Access"
+            ],
+            [
+              "oro",
+              "7",
+              "En Scopus",
+              "documentos"
+            ],
+            [
+              "oro",
+              "3",
+              "Primer autor",
+              "de 8 artículos"
+            ],
+            [
+              "cobre",
+              "1",
+              "Libro",
+              "ISBN y DOI"
+            ]
+          ]
         ],
         [
-          "oro",
-          "7",
-          "En Scopus",
-          "documentos indexados"
-        ],
-        [
-          "oro",
-          "3",
-          "Primer autor",
-          "de 8 artículos"
-        ],
-        [
-          "cobre",
-          "1",
-          "Libro",
-          "con ISBN y DOI"
-        ],
-        [
-          "plata",
-          "Ce",
-          "Cero",
-          "framework propio"
-        ],
-        [
-          "diamante",
-          "16",
-          "En línea",
-          "sistemas públicos"
+          "Desarrollo full stack",
+          [
+            [
+              "diamante",
+              "16",
+              "En línea",
+              "sistemas"
+            ],
+            [
+              "oro",
+              "2",
+              "Frameworks",
+              "Cero y JxMVC"
+            ],
+            [
+              "oro",
+              "5",
+              "Abiertos",
+              "código público"
+            ],
+            [
+              "cobre",
+              "5",
+              "UNA Puno",
+              "sistemas en uso"
+            ]
+          ]
         ]
       ]
     }

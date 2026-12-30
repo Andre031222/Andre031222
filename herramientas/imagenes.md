@@ -36,7 +36,7 @@ Pasar su fila a la tabla de publicados en los dos README, cambiar la insignia y 
 
 ## Terminal, logros y calendario
 
-- `terminal-*`: ficha con las dos líneas de trabajo. Los datos están en `herramientas/textos.json`, clave `terminal`, y el retrato de caracteres en `herramientas/retrato.json`, con una versión para cada tema.
-- `logros-*`: medallas propias, en `herramientas/textos.json`, clave `logros`. No son los logros de GitHub, que los otorga la plataforma.
+- `terminal-*`: ficha con las dos líneas de trabajo. Los datos están en `herramientas/textos.json`, clave `terminal`, y el retrato en azul y dorado en `herramientas/retrato.webp`.
+- `logros-*`: medallas propias, agrupadas en investigación y desarrollo, en `herramientas/textos.json`, clave `logros`. No son los logros de GitHub, que los otorga la plataforma.
 - `calendario-*`: relieve de las contribuciones del último año. Lo dibuja `.github/scripts/stats.py` cada día.
 - `herramientas/mono.woff2`: recorte de JetBrains Mono, con licencia SIL Open Font License 1.1.

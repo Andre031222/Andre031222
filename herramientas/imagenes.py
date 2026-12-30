@@ -7,8 +7,9 @@ from fontTools.varLib.instancer import instantiateVariableFont
 FUENTE, DESTINO = sys.argv[1:3]
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LOGOS = os.path.join(AQUI, "..", "imagenes", "logos")
-ICONOS, COLORES, RESULTADOS, PERFIL, TEXTOS, TERRENO, RETRATO = (
-    json.load(open(os.path.join(AQUI, f"{n}.json"))) for n in ("iconos", "colores", "resultados", "perfil", "textos", "relieve", "retrato"))
+ICONOS, COLORES, RESULTADOS, PERFIL, TEXTOS, TERRENO = (
+    json.load(open(os.path.join(AQUI, f"{n}.json"))) for n in ("iconos", "colores", "resultados", "perfil", "textos", "relieve"))
+RETRATO = base64.b64encode(open(os.path.join(AQUI, "retrato.webp"), "rb").read()).decode()
 TEMAS = {
     "dark": dict(fondo="#050507", panel="#101015", borde="#2c2b33", guia="#2c2b33", texto="#ffffff", tenue="#b4b1bb",
                  amarillo="#ffc20e", rojo="#ff5a36", cobalto="#7385ff", violeta="#c07be0", sobre="#15171e"),
@@ -214,23 +215,11 @@ def terminal(tema, idioma):
     for i, tono in enumerate(("rojo", "amarillo", "cobalto")):
         dibujo += f'<rect x="{24 + i * 24}" y="17" width="13" height="13" rx="3" fill="{c[tono]}"/>'
     dibujo += texto("~/andre031222", 600, 29, 16, c["tenue"], MONO, ancla="m")
-    filas = RETRATO[tema]
-    paso, salto, signos = 5.2, 10.75, " .,:;i1tfLCG08@"
-    fuerza = lambda signo: min(signos.index(signo) // 3, 4)
-    dibujo += '<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.500" font-weight="700" fill="url(#tinta)">'
-    for i, fila in enumerate(filas):
-        dibujo += '<g>'
-        j = 0
-        while j < len(fila):
-            fin = j + 1
-            while fin < len(fila) and fuerza(fila[fin]) == fuerza(fila[j]) and fila[fin] != " " and fila[j] != " ":
-                fin += 1
-            if fila[j] != " ":
-                dibujo += f'<text x="{24 + j * paso:.1f}" y="{72 + i * salto:.1f}" textLength="{(fin - j) * paso:.1f}" lengthAdjust="spacingAndGlyphs" opacity="{(.34, .5, .68, .86, 1)[fuerza(fila[j])]}">{fila[j:fin]}</text>'
-            j = fin
-        dibujo += "</g>"
-    dibujo += "</g>"
-    dibujo += '<g clip-path="url(#visor)"><rect class="lee" x="16" y="0" width="512" height="46" fill="url(#pasada)"/></g>'
+    noche = tema == "dark"
+    dibujo += (f'<g clip-path="url(#visor)"><rect x="24" y="70" width="496" height="606" fill="url(#fondo)"/><g fill="none" stroke="#ffc20e" opacity="{.5 if noche else .9}"><circle cx="272" cy="300" r="222" stroke-width="1.500" stroke-dasharray="3 9"/><circle cx="272" cy="300" r="240" stroke-width="3" stroke-dasharray="150 227"/></g>'
+               f'<image href="data:image/webp;base64,{RETRATO}" x="24" y="70" width="496" height="606"/><rect x="24" y="70" width="496" height="606" fill="url(#lineas)"/>'
+               '<rect class="lee" x="24" y="10" width="496" height="60" fill="url(#pasada)"/></g>'
+               f'<path d="M24 100V70H54M490 70H520V100M520 646V676H490M54 676H24V646" fill="none" stroke="{c["amarillo"]}" stroke-width="3"/>')
     y, hasta = 84, 1170
     for n, (titulo, pares) in enumerate(t["bloques"]):
         tono = c[("amarillo", "rojo", "cobalto")[n]]
@@ -244,24 +233,29 @@ def terminal(tema, idioma):
             y += 31
         y += 21
     dibujo += f'<rect class="cursor" x="556" y="{y - 26}" width="10" height="20" fill="{c["amarillo"]}"/>'
-    defs = f'<linearGradient id="tinta" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="260" y2="690"><stop offset="0" stop-color="{c["amarillo"]}"/><stop offset=".5" stop-color="{c["rojo"]}"/><stop offset="1" stop-color="{c["cobalto"]}"/></linearGradient><linearGradient id="pasada" x2="0" y2="1"><stop offset="0" stop-color="{c["amarillo"]}" stop-opacity="0"/><stop offset="1" stop-color="{c["amarillo"]}" stop-opacity=".3"/></linearGradient><clipPath id="visor"><rect x="16" y="54" width="512" height="632"/></clipPath>'
+    defs = (f'<radialGradient id="fondo" cy=".4"><stop offset="0" stop-color="{"#2338d6" if noche else "#ffe3a0"}" stop-opacity="{.55 if noche else 1}"/><stop offset="1" stop-color="{"#0a0e3a" if noche else "#f7e3bd"}" stop-opacity="{.35 if noche else .5}"/></radialGradient>'
+            '<pattern id="lineas" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.300" fill="#050507" opacity=".26"/></pattern>'
+            '<linearGradient id="pasada" x2="0" y2="1"><stop offset="0" stop-color="#ffc20e" stop-opacity="0"/><stop offset="1" stop-color="#ffc20e" stop-opacity=".45"/></linearGradient>'
+            '<clipPath id="visor"><rect x="24" y="70" width="496" height="606"/></clipPath>')
     guardar(f"terminal-{idioma}", tema, ancho, alto, t["titulo"], dibujo, defs,
             "@keyframes lee{0%{transform:translateY(0)}60%,100%{transform:translateY(660px)}}@keyframes late{50%{opacity:0}}.lee{animation:lee 7s linear infinite}.cursor{animation:late 1.200s steps(1) infinite}")
 
 
 def logros(tema, idioma):
-    c, t, ancho, alto = TEMAS[tema], TEXTOS[idioma]["logros"], 1200, 236
-    defs, dibujo = '<linearGradient id="b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="h"><path d="M0-62L54-31V31L0 62L-54 31V-31Z"/></clipPath>', ""
+    c, t, ancho, alto = TEMAS[tema], TEXTOS[idioma]["logros"], 1200, 270
+    defs, dibujo = '<linearGradient id="b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="h"><path d="M0-50L43-25V25L0 50L-43 25V-25Z"/></clipPath>', ""
     for clave, m in METALES.items():
         defs += f'<linearGradient id="{clave}" x2="1" y2="1"><stop offset="0" stop-color="{m[0]}"/><stop offset=".45" stop-color="{m[1]}"/><stop offset=".6" stop-color="{m[2]}"/><stop offset="1" stop-color="{m[3]}"/></linearGradient>'
-    for i, (metal, sigla, nombre, detalle) in enumerate(t["piezas"]):
-        x, m = 100 + i * 200, METALES[metal]
-        dibujo += (f'<g transform="translate({x} 80)"><path d="M0-76L66-38V38L0 76L-66 38V-38Z" fill="{c["panel"]}" stroke="{m[5]}" stroke-width="2"/>'
-                   f'<path d="M0-62L54-31V31L0 62L-54 31V-31Z" fill="url(#{metal})"/><path d="M0-62V-46M54-31L40-23M54 31L40 23M0 62V46M-54 31L-40 23M-54-31L-40-23" stroke="{m[4]}" stroke-width="1.500" opacity=".5"/>'
-                   f'<g clip-path="url(#h)"><path class="brillo" style="animation-delay:{i * .35:.2f}s" d="M-110 70L-70-70H-30L-70 70Z" fill="url(#b)"/></g></g>'
-                   + texto(sigla, x, 94, 40, m[4], GRUESA, ancla="m") + texto(nombre, x, 190, 21, c["texto"], MEDIA, ancla="m") + texto(detalle, x, 216, 14.5, c["tenue"], MONO, ancla="m"))
+    for g, (grupo, piezas) in enumerate(t["grupos"]):
+        izquierda = g * 608
+        dibujo += panel(izquierda, 0, 592, alto, c) + f'<rect x="{izquierda + 24}" y="24" width="7" height="24" fill="{c[("rojo", "cobalto")[g]]}"/>' + texto(grupo, izquierda + 43, 44, 23, c["texto"], MEDIA)
+        for i, (metal, sigla, nombre, detalle) in enumerate(piezas):
+            x, m = izquierda + 83 + i * 142, METALES[metal]
+            dibujo += (f'<g transform="translate({x} 132)"><path d="M0-61L53-30.500V30.500L0 61L-53 30.500V-30.500Z" fill="{c["fondo"]}" stroke="{m[5]}" stroke-width="2"/>'
+                       f'<path d="M0-50L43-25V25L0 50L-43 25V-25Z" fill="url(#{metal})"/><g clip-path="url(#h)"><path class="brillo" style="animation-delay:{(g * 4 + i) * .3:.2f}s" d="M-90 56L-58-56H-26L-58 56Z" fill="url(#b)"/></g></g>'
+                       + texto(sigla, x, 144, 34, m[4], GRUESA, ancla="m") + texto(nombre, x, 222, 18.500, c["texto"], MEDIA, ancla="m") + texto(detalle, x, 246, 14, c["tenue"], MONO, ancla="m"))
     guardar(f"logros-{idioma}", tema, ancho, alto, t["titulo"], dibujo, defs,
-            "@keyframes pasa{0%,50%{transform:translateX(0)}85%,100%{transform:translateX(190px)}}.brillo{animation:pasa 5s ease-in-out infinite}")
+            "@keyframes pasa{0%,50%{transform:translateX(0)}85%,100%{transform:translateX(160px)}}.brillo{animation:pasa 5s ease-in-out infinite}")
 
 
 def pila(tema, idioma):

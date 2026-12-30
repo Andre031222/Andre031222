@@ -14,7 +14,7 @@
 <a href="https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=414027"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/boton-cti-es-dark.svg"><img src="imagenes/boton-cti-es-light.svg" height="38" alt="CTI Vitae"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/terminal-es-dark.svg"><img src="imagenes/terminal-es-light.svg" width="100%" alt="Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato hecho de caracteres"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/terminal-es-dark.svg"><img src="imagenes/terminal-es-light.svg" width="100%" alt="Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato en azul y dorado"></picture>
 
 Estudio el clima, el agua y el campo del Altiplano con datos de satélite, y construyo el software que lleva esos resultados a las personas. Trabajo con LaCima y la Facultad de Ingeniería Estadística e Informática (FINESI) de la [Universidad Nacional del Altiplano](https://web.unap.edu.pe/), en Puno. En los artículos firmo como **Richar Andre Vilca-Solorzano**.
 
@@ -27,15 +27,17 @@ Busco una **maestría o un doctorado directo** donde continuar este trabajo.
 
 ## Logros
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-es-dark.svg"><img src="imagenes/logros-es-light.svg" width="100%" alt="Logros: un artículo Q1, siete documentos en Scopus, tres como primer autor, un libro con DOI, un framework propio y 16 sistemas en línea"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-es-dark.svg"><img src="imagenes/logros-es-light.svg" width="100%" alt="Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, cinco proyectos de código abierto y cinco sistemas para la UNA Puno."></picture>
 
-## Lo que he encontrado
+## Investigación
+
+### Lo que he encontrado
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/resultados-es-dark.svg"><img src="imagenes/resultados-es-light.svg" width="100%" alt="Izquierda: en 373 de 422 comparaciones, la validación al azar da un R cuadrado mayor que la espacial. Derecha: la regresión lineal tiene el menor error de temperatura en 9 de 11 lugares del Altiplano."></picture>
 
 Mueve y filtra estos resultados en **[ginit.dev](https://ginit.dev)**.
 
-## Artículos publicados
+### Artículos publicados
 
 | N.º | Fecha | Artículo | Revista | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estado&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Código |
 |---|---|---|---|---|---|
@@ -50,7 +52,7 @@ Mueve y filtra estos resultados en **[ginit.dev](https://ginit.dev)**.
 
 <sub>Pulsa <b>Publicado</b> para abrir el artículo. El sello es el mejor cuartil de la revista en Scopus (Scimago, 2025); púlsalo para comprobarlo.</sub>
 
-## Libro
+### Libro
 
 | Fecha | Libro | Editorial | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estado&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|---|
@@ -62,7 +64,7 @@ Por qué en el Perú se usa el DNI electrónico para firmar documentos y casi nu
 - **Software:** DNIe-SignAnywhere, un cliente de escritorio para Windows, macOS y Linux que funciona con aplicaciones web. Superó 12 de 13 pruebas de seguridad, firma en 1,94 s y obtuvo 76,2 puntos de usabilidad (SUS).
 - **Acceso abierto**, en español, con licencia CC BY-NC-SA 4.0. Herramienta relacionada: [SignAnywhere](https://signanywhere.ginit.dev).
 
-## En revisión
+### En revisión
 
 | N.º | Manuscrito | Revista | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estado&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Código |
 |---|---|---|---|---|
@@ -73,7 +75,9 @@ Por qué en el Perú se usa el DNI electrónico para firmar documentos y casi nu
 
 <sub>Estado revisado en diciembre de 2026.</sub>
 
-## Proyectos destacados
+## Desarrollo full stack
+
+### Proyectos destacados
 
 <p align="center">
 <a href="https://github.com/Andre031222/agroyachay"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/proyecto-agroyachay-es-dark.svg"><img src="imagenes/proyecto-agroyachay-es-light.svg" width="49%" alt="AgroYachay: Sensores de campo y un modelo de lenguaje que ayudan a decidir al agricultor andino."></picture></a>
@@ -112,7 +116,7 @@ Por qué en el Perú se usa el DNI electrónico para firmar documentos y casi nu
 
 </details>
 
-## Sistemas en producción
+### Sistemas en producción
 
 <sub>Sistemas reales que diseño, construyo y mantengo. Los 16 primeros tienen enlace y están en línea; el código de Cero, faperu, JxMVC, CITAE y AgroYachay es abierto.</sub>
 
@@ -141,7 +145,7 @@ Por qué en el Perú se usa el DNI electrónico para firmar documentos y casi nu
 | **BioGest** | Control biométrico de asistencia universitaria | C# · .NET 10 · Avalonia · PostgreSQL |
 | **Stockia** | Gestión de inventario: productos, movimientos, alertas y reportes | Laravel 12 · Filament 4 · PostgreSQL |
 
-## Herramientas
+### Herramientas
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/pila-es-dark.svg"><img src="imagenes/pila-es-light.svg" width="100%" alt="Herramientas con las que trabajo"></picture>
 

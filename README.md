@@ -14,7 +14,7 @@
 <a href="https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=414027"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/boton-cti-en-dark.svg"><img src="imagenes/boton-cti-en-light.svg" height="38" alt="CTI Vitae"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/terminal-en-dark.svg"><img src="imagenes/terminal-en-light.svg" width="100%" alt="Andre's profile in a terminal: research and full-stack development, with a portrait made of characters"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/terminal-en-dark.svg"><img src="imagenes/terminal-en-light.svg" width="100%" alt="Andre's profile in a terminal: research and full-stack development, with his portrait in blue and gold"></picture>
 
 I study the climate, water and farmland of the Altiplano with satellite data, and I build the software that brings those results to people. I work with LaCima and the Faculty of Statistical and Computer Engineering (FINESI) of the [Universidad Nacional del Altiplano](https://web.unap.edu.pe/), in Puno. In papers I sign as **Richar Andre Vilca-Solorzano**.
 
@@ -27,15 +27,17 @@ I am looking for a **master's or direct PhD** where I can continue this work.
 
 ## Milestones
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-en-dark.svg"><img src="imagenes/logros-en-light.svg" width="100%" alt="Milestones: one Q1 paper, seven documents in Scopus, three as first author, one book with DOI, an original framework and 16 systems online"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-en-dark.svg"><img src="imagenes/logros-en-light.svg" width="100%" alt="Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: 16 systems online, two original frameworks, five open-source projects and five systems for UNA Puno."></picture>
 
-## What I have found
+## Research
+
+### What I have found
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/resultados-en-dark.svg"><img src="imagenes/resultados-en-light.svg" width="100%" alt="Left: in 373 of 422 comparisons, random validation gives a higher R squared than spatial validation. Right: linear regression has the lowest temperature forecast error in 9 of 11 places of the Altiplano."></picture>
 
 Move and filter these results at **[ginit.dev](https://ginit.dev)**.
 
-## Published papers
+### Published papers
 
 | N° | Date | Paper | Journal | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Code |
 |---|---|---|---|---|---|
@@ -50,7 +52,7 @@ Move and filter these results at **[ginit.dev](https://ginit.dev)**.
 
 <sub>Click <b>Published</b> to open the paper. The seal is the journal's best quartile in Scopus (Scimago, 2025); click it to check.</sub>
 
-## Book
+### Book
 
 | Date | Book | Publisher | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|---|
@@ -62,7 +64,7 @@ Why Peruvians use the electronic ID card to sign documents but hardly ever to lo
 - **Software:** DNIe-SignAnywhere, a desktop client for Windows, macOS and Linux that works with web applications. It passed 12 of 13 security tests, signs in 1.94 s and scored 76.2 in usability (SUS).
 - **Open access**, in Spanish, under CC BY-NC-SA 4.0. Related tool: [SignAnywhere](https://signanywhere.ginit.dev).
 
-## Under review
+### Under review
 
 | N° | Manuscript | Journal | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Code |
 |---|---|---|---|---|
@@ -73,7 +75,9 @@ Why Peruvians use the electronic ID card to sign documents but hardly ever to lo
 
 <sub>Status checked in December 2026.</sub>
 
-## Featured projects
+## Full-stack development
+
+### Featured projects
 
 <p align="center">
 <a href="https://github.com/Andre031222/agroyachay"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/proyecto-agroyachay-en-dark.svg"><img src="imagenes/proyecto-agroyachay-en-light.svg" width="49%" alt="AgroYachay: Field sensors and a language model that help Andean farmers decide."></picture></a>
@@ -112,7 +116,7 @@ Why Peruvians use the electronic ID card to sign documents but hardly ever to lo
 
 </details>
 
-## Systems in production
+### Systems in production
 
 <sub>Real systems I design, build and maintain. The first 16 have a link and are online; the code of Cero, faperu, JxMVC, CITAE and AgroYachay is open.</sub>
 
@@ -141,7 +145,7 @@ Why Peruvians use the electronic ID card to sign documents but hardly ever to lo
 | **BioGest** | Biometric attendance control for universities | C# · .NET 10 · Avalonia · PostgreSQL |
 | **Stockia** | Inventory management: products, movements, alerts and reports | Laravel 12 · Filament 4 · PostgreSQL |
 
-## Tools
+### Tools
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/pila-en-dark.svg"><img src="imagenes/pila-en-light.svg" width="100%" alt="Tools I work with"></picture>
 
