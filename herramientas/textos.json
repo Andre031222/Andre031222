@@ -1,0 +1,242 @@
+{
+ "en": {
+  "nombre": [
+   "Richar Andre",
+   "Vilca Solorzano"
+  ],
+  "portada": "Richar Andre Vilca Solorzano. Lake Titicaca and the Andes, drawn from real elevation data, with an Andean textile border.",
+  "frases": [
+   "Satellites and machine learning for the Andes",
+   "Software from the server to the screen",
+   "Open code, reproducible science"
+  ],
+  "lugar": "Researcher and developer in Puno, Peru, at 3,827 m",
+  "cifras": [
+   "Published papers",
+   "Book",
+   "Under review",
+   "Public systems"
+  ],
+  "pila": "Tools I work with",
+  "botones": {
+   "web": "Interactive profile",
+   "investigacion": "Research email",
+   "personal": "Personal email",
+   "orcid": "ORCID",
+   "scopus": "Scopus",
+   "wos": "Web of Science",
+   "researchgate": "ResearchGate",
+   "linkedin": "LinkedIn",
+   "cti": "CTI Vitae"
+  },
+  "resultados": {
+   "titulos": [
+    "A map can look better than it is",
+    "Simple can win too"
+   ],
+   "notas": [
+    "422 comparisons of the same model, tested in two ways",
+    "Error when forecasting next month’s temperature"
+   ],
+   "arriba": "49 did not lose accuracy",
+   "abajo": "373 looked better than they were",
+   "ejex": "R² with the usual random test",
+   "ejey": "R² in new places",
+   "metodos": [
+    "Linear regression",
+    "Forest",
+    "Neural net",
+    "Average"
+   ],
+   "error": "Mean error in °C, less is better"
+  }
+ },
+ "es": {
+  "nombre": [
+   "Richar Andre",
+   "Vilca Solorzano"
+  ],
+  "portada": "Richar Andre Vilca Solorzano. El lago Titicaca y los Andes, dibujados con datos reales de elevación, y un borde de tejido andino.",
+  "frases": [
+   "Satélites y aprendizaje automático para los Andes",
+   "Software del servidor a la pantalla",
+   "Código abierto y ciencia reproducible"
+  ],
+  "lugar": "Investigador y desarrollador en Puno, Perú, a 3827 m",
+  "cifras": [
+   "Artículos publicados",
+   "Libro",
+   "En revisión",
+   "Sistemas públicos"
+  ],
+  "pila": "Herramientas con las que trabajo",
+  "botones": {
+   "web": "Perfil interactivo",
+   "investigacion": "Correo de investigación",
+   "personal": "Correo personal",
+   "orcid": "ORCID",
+   "scopus": "Scopus",
+   "wos": "Web of Science",
+   "researchgate": "ResearchGate",
+   "linkedin": "LinkedIn",
+   "cti": "CTI Vitae"
+  },
+  "resultados": {
+   "titulos": [
+    "Un mapa puede parecer mejor de lo que es",
+    "Lo sencillo también gana"
+   ],
+   "notas": [
+    "422 comparaciones del mismo modelo, probado de dos formas",
+    "Error al pronosticar la temperatura del mes siguiente"
+   ],
+   "arriba": "49 no perdieron precisión",
+   "abajo": "373 parecían mejores de lo que eran",
+   "ejex": "R² con la prueba habitual, al azar",
+   "ejey": "R² en lugares nuevos",
+   "metodos": [
+    "Regresión lineal",
+    "Bosque",
+    "Red neuronal",
+    "Promedio"
+   ],
+   "error": "Error medio en °C, menos es mejor"
+  }
+ },
+ "proyectos": {
+  "agroyachay": {
+   "nombre": "AgroYachay",
+   "logo": "agroyachay.png",
+   "icono": null,
+   "tono": "amarillo",
+   "lenguaje": "TypeScript",
+   "color": "#3178c6",
+   "sello": {
+    "en": "Paper in SoftwareX 36",
+    "es": "Artículo en SoftwareX 36"
+   },
+   "texto": {
+    "en": "Field sensors and a language model that help Andean farmers decide.",
+    "es": "Sensores de campo y un modelo de lenguaje que ayudan a decidir al agricultor andino."
+   }
+  },
+  "citae": {
+   "nombre": "CITAE",
+   "logo": "citae.png",
+   "icono": null,
+   "tono": "cobalto",
+   "lenguaje": "JavaScript",
+   "color": "#d9b800",
+   "sello": {
+    "en": "Paper in Informatica 50",
+    "es": "Artículo en Informatica 50"
+   },
+   "texto": {
+    "en": "Finds, reads and cites papers, and shows the passage behind each claim.",
+    "es": "Busca, lee y cita artículos, y muestra el pasaje que respalda cada afirmación."
+   }
+  },
+  "cero": {
+   "nombre": "Cero",
+   "logo": "cero.png",
+   "icono": null,
+   "tono": "rojo",
+   "lenguaje": "Java",
+   "color": "#e76f00",
+   "sello": {
+    "en": "cero.ginit.dev",
+    "es": "cero.ginit.dev"
+   },
+   "texto": {
+    "en": "Web framework for Java 25 with its own HTTP server and zero dependencies.",
+    "es": "Framework web para Java 25 con servidor HTTP propio y sin dependencias."
+   }
+  },
+  "faperu": {
+   "nombre": "faperu",
+   "logo": "faperu.png",
+   "icono": null,
+   "tono": "violeta",
+   "lenguaje": "R",
+   "color": "#198ce7",
+   "sello": {
+    "en": "With Fred Torres-Cruz",
+    "es": "Con Fred Torres-Cruz"
+   },
+   "texto": {
+    "en": "Peru’s official surveys and censuses, ready to analyse in R.",
+    "es": "Las encuestas y censos oficiales del Perú, listos para analizar en R."
+   }
+  },
+  "agrocommish": {
+   "nombre": "AgroCommish",
+   "logo": null,
+   "icono": "esp32",
+   "tono": "rojo",
+   "lenguaje": "Python",
+   "color": "#3572a5",
+   "sello": {
+    "en": "Paper in SoftwareX 37",
+    "es": "Artículo en SoftwareX 37"
+   },
+   "texto": {
+    "en": "Flashes, configures and tests ESP32 farm sensors in batches.",
+    "es": "Graba, configura y prueba por lotes sensores agrícolas ESP32."
+   }
+  },
+  "jxmvc": {
+   "nombre": "JxMVC",
+   "logo": "jxmvc.png",
+   "icono": null,
+   "tono": "cobalto",
+   "lenguaje": "Java",
+   "color": "#e76f00",
+   "sello": {
+    "en": "jxmvc.ginit.dev",
+    "es": "jxmvc.ginit.dev"
+   },
+   "texto": {
+    "en": "Secure-by-default MVC framework for Jakarta EE in a single JAR.",
+    "es": "Framework MVC para Jakarta EE, seguro por defecto y en un solo JAR."
+   }
+  }
+ },
+ "insignias": {
+  "q1": {
+   "metal": "diamante",
+   "icono": "gema",
+   "en": "Scopus Q1",
+   "es": "Scopus Q1"
+  },
+  "q2": {
+   "metal": "oro",
+   "icono": "medalla",
+   "en": "Scopus Q2",
+   "es": "Scopus Q2"
+  },
+  "q3": {
+   "metal": "cobre",
+   "icono": "medalla",
+   "en": "Scopus Q3",
+   "es": "Scopus Q3"
+  },
+  "publicado": {
+   "metal": "oro",
+   "icono": "visto",
+   "en": "Published",
+   "es": "Publicado"
+  },
+  "revision": {
+   "metal": "plata",
+   "icono": "reloj",
+   "en": "Under review",
+   "es": "En revisión"
+  },
+  "corregido": {
+   "metal": "plata",
+   "icono": "reloj",
+   "en": "Revision sent",
+   "es": "Corrección enviada"
+  }
+ }
+}

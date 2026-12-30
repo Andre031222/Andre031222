@@ -1,4 +1,4 @@
-import json, math, os, sys
+import base64, json, math, os, random, sys
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -6,11 +6,19 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 FUENTE, DESTINO = sys.argv[1:3]
 AQUI = os.path.dirname(os.path.abspath(__file__))
-ICONOS, RESULTADOS, PERFIL = (json.load(open(os.path.join(AQUI, f"{n}.json"))) for n in ("iconos", "resultados", "perfil"))
+LOGOS = os.path.join(AQUI, "..", "imagenes", "logos")
+ICONOS, COLORES, RESULTADOS, PERFIL, TEXTOS, TERRENO = (
+    json.load(open(os.path.join(AQUI, f"{n}.json"))) for n in ("iconos", "colores", "resultados", "perfil", "textos", "relieve"))
 TEMAS = {
-    "dark": {"fondo": "#000", "texto": "#fff", "tenue": "#a6a6a6", "borde": "#333", "lago": "#ff4fa0"},
-    "light": {"fondo": "#fff", "texto": "#000", "tenue": "#595959", "borde": "#d4d4d4", "lago": "#c4006a"},
+    "dark": dict(fondo="#050507", panel="#101015", borde="#2c2b33", guia="#2c2b33", texto="#ffffff", tenue="#b4b1bb",
+                 amarillo="#ffc20e", rojo="#ff5a36", cobalto="#7385ff", violeta="#c07be0", sobre="#15171e"),
+    "light": dict(fondo="#f7f0e4", panel="#fffaf0", borde="#e2d5bf", guia="#e6dbc8", texto="#15171e", tenue="#5d5a55",
+                  amarillo="#e87a16", rojo="#c8371b", cobalto="#2338d6", violeta="#8a4aa8", sobre="#ffffff"),
 }
+TELA = dict(a="#ffc20e", r="#c8371b", c="#2338d6", b="#f7f0e4", n="#15171e")
+SOBRE = "M2 4h20v16H2zm2.6 2L12 11.6 19.4 6zM4 7.9V18h16V7.9l-8 6z"
+FICHA = "M3 4h18v16H3zm2 2v12h14V6zm2 2h4v4H7zm6 0h4v2h-4zm0 3h4v2h-4zm-6 3h10v2H7z"
+MIRA = "M12 1l2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500z"
 
 
 def fuente(peso, anchura):
@@ -18,36 +26,97 @@ def fuente(peso, anchura):
     return f.getGlyphSet(), f.getBestCmap(), f["head"].unitsPerEm
 
 
-GRUESA, MEDIA, NORMAL = fuente(780, 118), fuente(640, 100), fuente(420, 100)
+GRUESA, MEDIA, NORMAL = fuente(780, 118), fuente(660, 104), fuente(430, 100)
 
 
-def texto(frase, x, y, cuerpo, color, letra=NORMAL, ajuste=0):
+def texto(frase, x, y, cuerpo, color, letra=NORMAL, ajuste=0, ancla="i"):
     glifos, mapa, em = letra
     escala, trazos = cuerpo / em, []
+    if ancla != "i":
+        largo = medir(frase, cuerpo, letra, ajuste)
+        x -= largo if ancla == "f" else largo / 2
     for signo in frase:
         nombre = mapa[ord(signo)]
         pluma = SVGPathPen(glifos, ntos=lambda n: f"{n:.1f}".rstrip("0").rstrip("."))
         glifos[nombre].draw(TransformPen(pluma, (escala, 0, 0, -escala, x, y)))
         trazos.append(pluma.getCommands())
         x += glifos[nombre].width * escala + ajuste * cuerpo
-    return f'<path fill="{color}" d="{"".join(trazos)}"/>', x
+    return f'<path fill="{color}" d="{"".join(trazos)}"/>'
 
 
-def relieve(ancho, alto, centro, c):
-    d = json.load(open(os.path.join(AQUI, "relieve.json")))
-    cols, filas, alturas = d["columnas"], d["filas"], d["alturas"]
-    angulo, salida = math.radians(-14), []
+def medir(frase, cuerpo, letra=NORMAL, ajuste=0):
+    glifos, mapa, em = letra
+    return sum(glifos[mapa[ord(s)]].width * cuerpo / em + ajuste * cuerpo for s in frase)
+
+
+def parrafo(frase, x, y, cuerpo, color, ancho, salto):
+    linea, salida = "", ""
+    for palabra in frase.split() + [None]:
+        prueba = f"{linea} {palabra}".strip() if palabra else None
+        if prueba is None or medir(prueba, cuerpo) > ancho:
+            salida += texto(linea, x, y, cuerpo, color)
+            y += salto
+            linea = palabra
+        else:
+            linea = prueba
+    return salida
+
+
+def panel(x, y, ancho, alto, c, radio=16):
+    return f'<rect x="{x + .75}" y="{y + .75}" width="{ancho - 1.5}" height="{alto - 1.5}" rx="{radio}" fill="{c["panel"]}" stroke="{c["borde"]}" stroke-width="1.5"/>'
+
+
+def claridad(color):
+    partes = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = (p / 12.92 if p <= .04045 else ((p + .055) / 1.055) ** 2.4 for p in partes)
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def marca(clave, tema):
+    color = COLORES.get(clave, "#8a8f96")
+    luz, fondo = claridad(color), claridad(TEMAS[tema]["panel"])
+    contraste = (max(luz, fondo) + .05) / (min(luz, fondo) + .05)
+    return color if contraste >= 3 else TEMAS[tema]["texto"]
+
+
+def mezclar(a, b, t):
+    canal = lambda i: round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t)
+    return "#" + "".join(f"{canal(i):02x}" for i in (1, 3, 5))
+
+
+def tela(nombre, celda):
+    anillos, cuadros = "bbraacnr", ""
+    for y in range(9):
+        for x in range(16):
+            tono = anillos[min(abs(x - 8) + abs(y - 4), 7)]
+            cuadros += f'<rect x="{x * celda}" y="{y * celda}" width="{celda + .3}" height="{celda + .3}" fill="{TELA[tono]}"/>'
+    return f'<pattern id="{nombre}" width="{16 * celda}" height="{9 * celda}" patternUnits="userSpaceOnUse">{cuadros}</pattern>'
+
+
+def guardar(nombre, tema, ancho, alto, titulo, cuerpo, defs="", estilo=""):
+    quieto = "@media (prefers-reduced-motion:reduce){*{animation:none!important}.f1{opacity:1!important}}"
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-label="{titulo}">'
+           f'{f"<style>{estilo}{quieto}</style>" if estilo else ""}{f"<defs>{defs}</defs>" if defs else ""}{cuerpo}</svg>')
+    open(os.path.join(DESTINO, f"{nombre}-{tema}.svg"), "w").write(svg)
+
+
+def relieve(tema, ancho, centro, base):
+    cols, filas, alturas = TERRENO["columnas"], TERRENO["filas"], TERRENO["alturas"]
+    angulo, salida = math.radians(-14), ""
+    lejos, cerca = ("#2a1238", "#08080b") if tema == "dark" else ("#f6c48c", "#b8431c")
+    borde_lejos, borde_cerca = ("#d98bff", "#5063e8") if tema == "dark" else ("#fff3df", "#ffd9a8")
     for f in range(0, filas, 2):
-        puntos, agua = [], []
-        for k in range(0, cols):
+        t, puntos, agua = f / (filas - 1), [], []
+        for k in range(cols):
             h = alturas[f * cols + k]
-            x, z = (k / (cols - 1) - .5) * 1.3, f / (filas - 1) - .5
+            x, z = (k / (cols - 1) - .5) * 1.3, t - .5
             xr, zr = x * math.cos(angulo) - z * math.sin(angulo), x * math.sin(angulo) + z * math.cos(angulo)
             e = 1 / (1.55 - zr * .62)
-            puntos.append((ancho / 2 + xr * e * ancho * 1.32, centro + (zr * .62 - (max(h, 2900) - 3815) / 2000 * .2) * e * 470))
+            puntos.append((ancho / 2 + xr * e * ancho * 1.32, centro + (zr * .62 - (max(h, 3000) - 3815) / 2000 * .3) * e * 440))
             agua.append(abs(h - 3815) <= 1)
         linea = "L".join(f"{x:.0f} {y:.1f}" for x, y in puntos)
-        salida.append(f'<path d="M{linea}V{alto + 60}H{puntos[0][0]:.0f}Z" fill="{c["fondo"]}" stroke="{c["texto"]}"/>')
+        salida += (f'<path d="M{linea}V{base}H{puntos[0][0]:.0f}Z" fill="{mezclar(lejos, cerca, t)}" '
+                   f'stroke="{mezclar(borde_lejos, borde_cerca, t)}" stroke-width="1.2" stroke-opacity="{.85 if tema == "dark" else .7}"/>')
         k = 0
         while k < cols:
             fin = k
@@ -55,108 +124,213 @@ def relieve(ancho, alto, centro, c):
                 fin += 1
             if fin - k >= 4:
                 tramo = "L".join(f"{x:.0f} {y:.1f}" for x, y in puntos[k:fin])
-                salida.append(f'<path d="M{tramo}" fill="none" stroke="{c["lago"]}" stroke-width="3"/>')
+                salida += f'<path class="agua" style="animation-delay:-{f % 7 * .7:.1f}s" d="M{tramo}" fill="none" stroke="{"#ffc20e" if tema == "dark" else "#2338d6"}" stroke-width="4" stroke-linecap="round"/>'
             k = max(fin, k + 1)
-    return "".join(salida)
+    return salida
 
 
-def guardar(nombre, tema, ancho, alto, titulo, cuerpo, fondo=True):
+def persona(x, y, tema):
+    borde = "#ffc20e" if tema == "dark" else "#fff3df"
+    poncho = TELA["r"] if tema == "dark" else TELA["c"]
+    return (f'<g transform="translate({x} {y})"><path id="poncho" d="M-74 0C-70-58-48-100-18-110H18C48-100 70-58 74 0Z" fill="{poncho}" stroke="{borde}" stroke-width="2.500"/>'
+            f'<path d="M-72-12C-70-28-66-42-61-55H61C66-42 70-28 72-12Z" fill="url(#hilo)"/>'
+            f'<path d="M0-110V-55M0-12V0" stroke="{TELA["n"]}" stroke-width="2" opacity=".5"/>'
+            f'<circle cy="-126" r="18" fill="{TELA["n"]}"/>'
+            f'<path d="M-22-122C-24-162 24-162 22-122L27-96 14-112H-14L-27-96Z" fill="{TELA["a"]}" stroke="{TELA["n"]}" stroke-width="2"/>'
+            f'<path d="M-21-131H21" stroke="{TELA["c"]}" stroke-width="7"/><path d="M-20-141H20" stroke="{TELA["r"]}" stroke-width="4"/>'
+            f'<circle cy="-155" r="7" fill="{TELA["r"]}"/></g>')
+
+
+def estacion(x, y, c):
+    return (f'<g transform="translate({x} {y})" stroke="{c["texto"]}" stroke-width="3" fill="none"><path d="M0 0V-150M0-28L-20 0M0-28L20 0M-26-118H0"/>'
+            f'<path d="M-44-132L-22-104" stroke="{TELA["c"]}" stroke-width="9"/><rect x="-9" y="-88" width="18" height="24" rx="3" fill="{TELA["b"]}" stroke-width="2"/>'
+            f'<g transform="translate(0 -152)"><g class="gira"><path d="M-22 0H22"/><circle cx="-24" r="6" fill="{TELA["r"]}" stroke="none"/><circle cx="24" r="6" fill="{TELA["a"]}" stroke="none"/></g></g></g>')
+
+
+def portada(tema, idioma):
+    c, t, ancho, alto, azar = TEMAS[tema], TEXTOS[idioma], 1200, 660, random.Random(2026)
+    noche = tema == "dark"
+    cielo = [("0", "#050507"), (".45", "#120818"), (".72", "#4a1a55"), ("1", "#c8441f")] if noche else [("0", "#fbf5ea"), (".5", "#fde2b8"), ("1", "#f79a4a")]
+    defs = ('<linearGradient id="cielo" x2="0" y2="1">' + "".join(f'<stop offset="{o}" stop-color="{k}"/>' for o, k in cielo) + "</linearGradient>"
+            f'<radialGradient id="halo"><stop offset="0" stop-color="{"#ffc20e" if noche else "#ffffff"}" stop-opacity=".55"/><stop offset="1" stop-color="#ffc20e" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="estela"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+            '<linearGradient id="haz" x2="0" y2="1"><stop offset="0" stop-color="#ffc20e" stop-opacity=".5"/><stop offset="1" stop-color="#ffc20e" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="marco"><rect width="{ancho}" height="{alto}" rx="22"/></clipPath>' + tela("tejido", 4.5) + tela("hilo", 3.6))
+    estilo = ("@keyframes brilla{50%{opacity:.15}}@keyframes agua{50%{opacity:.35}}@keyframes frase{0%{opacity:0}4%,33%{opacity:1}37%,100%{opacity:0}}"
+              "@keyframes cruza{from{transform:translate(-120px,24px)}to{transform:translate(1320px,-4px)}}"
+              "@keyframes cae{0%,86%{transform:translate(0,0);opacity:0}88%{opacity:1}96%,100%{transform:translate(-420px,190px);opacity:0}}"
+              "@keyframes gira{50%{transform:scaleX(-1)}}@keyframes sube{from{transform:translateY(70px);opacity:0}}@keyframes nube{50%{transform:translateX(46px)}}"
+              ".e{animation:brilla 4s infinite}.agua{animation:agua 5s ease-in-out infinite}.f{opacity:0;animation:frase 13.500s infinite}"
+              ".sat{animation:cruza 38s linear infinite}.met{opacity:0;animation:cae 11s infinite}.gira{animation:gira 1.400s ease-in-out infinite}.astro{animation:sube 2.200s -.8s ease-out both}.nube{animation:nube 24s ease-in-out infinite}")
+    dibujo = f'<rect width="{ancho}" height="{alto}" fill="url(#cielo)"/>'
+    if noche:
+        for i in range(170):
+            x, y, r = azar.uniform(0, ancho), azar.uniform(0, 1) ** 1.4 * 340, azar.choice((.8, 1, 1.2, 1.8))
+            viva = f' class="e" style="animation-delay:-{azar.uniform(0, 4):.1f}s"' if i % 3 == 0 else ""
+            dibujo += f'<circle{viva} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{"#ffe9a8" if i % 7 == 0 else "#fff"}" opacity="{azar.uniform(.45, 1):.2f}"/>'
+        dibujo += '<g class="met"><path d="M1010 40L1130-14" stroke="url(#estela)" stroke-width="3" stroke-linecap="round"/></g>'
+    else:
+        for x, y, e in ((760, 70, 1), (1040, 250, .8), (560, 330, .6)):
+            dibujo += f'<g class="nube"><path transform="translate({x} {y}) scale({e})" d="M0 0H150M24-16H120M-30 16H96" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".8"/></g>'
+    dibujo += (f'<g class="astro"><circle cx="945" cy="215" r="210" fill="url(#halo)"/><circle cx="945" cy="215" r="92" fill="{"#ffe9b0" if noche else "#e8501a"}"/>'
+               + ('<g fill="#e2bd6c" opacity=".55"><circle cx="915" cy="190" r="17"/><circle cx="968" cy="238" r="24"/><circle cx="975" cy="172" r="9"/><circle cx="920" cy="252" r="10"/></g>' if noche else "") + "</g>")
+    dibujo += relieve(tema, ancho, 455, alto)
+    metal = "#fff" if noche else "#15171e"
+    dibujo += (f'<g class="sat"><path d="M-7 14L-90 330H76L7 14Z" fill="url(#haz)"/><path d="M-9-10H9V12H-9ZM-14 0H14" fill="{metal}" stroke="{metal}" stroke-width="3"/>'
+               f'<path d="M-50-9H-16V9H-50ZM16-9H50V9H16Z" fill="#2338d6" stroke="{metal}" stroke-width="2"/><path d="M-39-9V9M-27-9V9M27-9V9M39-9V9" stroke="{metal}"/></g>')
+    dibujo += texto(t["nombre"][0], 52, 112, 82, c["texto"], GRUESA, -.03) + texto(t["nombre"][1], 52, 190, 82, c["texto"], GRUESA, -.03)
+    for i, frase in enumerate(t["frases"]):
+        dibujo += f'<g class="f{" f1" if not i else ""}" style="animation-delay:{i * 4.5 - .6:.1f}s">{texto(frase, 54, 240, 27, c["amarillo"] if noche else c["rojo"], MEDIA)}</g>'
+    dibujo += texto(t["lugar"], 54, 278, 21, c["texto"])
+    x = 52
+    for valor, nombre, tono in zip(("8", "1", "4", "12"), t["cifras"], ("amarillo", "rojo", "cobalto", "violeta")):
+        largo = max(medir(nombre, 18, MEDIA), 60) + 40
+        dibujo += (f'<rect x="{x}" y="488" width="{largo:.0f}" height="98" rx="14" fill="{c["fondo"]}" fill-opacity="{.86 if noche else .94}" stroke="{c["borde"]}"/>'
+                   + texto(valor, x + 20, 540, 46, c[tono], GRUESA) + texto(nombre, x + 20, 569, 18, c["texto"], MEDIA))
+        x += largo + 12
+    dibujo += estacion(1128, 622, dict(texto=TELA["b"])) + persona(990, 622, tema)
+    dibujo += f'<rect y="619" width="{ancho}" height="41" fill="url(#tejido)"/><path d="M0 619H{ancho}" stroke="{TELA["a"]}" stroke-width="3"/>'
+    guardar(f"portada-{idioma}", tema, ancho, alto, t["portada"], f'<g clip-path="url(#marco)">{dibujo}</g>', defs, estilo)
+
+
+def pila(tema, idioma):
+    c, cuerpo, y = TEMAS[tema], "", 0
+    grupos, tonos = PERFIL["herramientas"], ("rojo", "cobalto", "violeta", "amarillo", "cobalto", "rojo")
+    for i in range(0, len(grupos), 2):
+        filas = max(math.ceil(len(g["piezas"]) / 6) for g in grupos[i:i + 2])
+        alto = 74 + filas * 96
+        for j, grupo in enumerate(grupos[i:i + 2]):
+            x = j * 608
+            cuerpo += panel(x, y, 592, alto, c) + f'<rect x="{x + 24}" y="{y + 26}" width="7" height="24" fill="{c[tonos[i + j]]}"/>'
+            cuerpo += texto(grupo["nombre"][idioma], x + 43, y + 46, 23, c["texto"], MEDIA)
+            for k, clave in enumerate(grupo["piezas"]):
+                cx, cy = x + 64 + k % 6 * 93, y + 74 + k // 6 * 96
+                retraso = (k + (i + j) * 2) * .05
+                cuerpo += (f'<g class="p" style="animation-delay:{retraso:.2f}s"><path transform="translate({cx - 20} {cy}) scale(1.667)" fill="{marca(clave, tema)}" d="{ICONOS[clave]}"/>'
+                           + texto({"actions": "Actions", "avalonia": "Avalonia"}.get(clave, PERFIL["nombres"][clave]), cx, cy + 64, 16, c["tenue"], ancla="m") + "</g>")
+        y += alto + 16
+    guardar(f"pila-{idioma}", tema, 1200, y - 16, TEXTOS[idioma]["pila"], cuerpo, "", "@keyframes sale{from{opacity:0;transform:translateY(14px)}}.p{animation:sale .6s ease-out both}")
+
+
+def botones(tema, idioma):
     c = TEMAS[tema]
-    base = f'<rect width="{ancho}" height="{alto}" fill="{c["fondo"]}"/>' if fondo else ""
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto}" width="{ancho}" height="{alto}" role="img" aria-label="{titulo}">'
-           f'<defs><clipPath id="r"><rect width="{ancho}" height="{alto}"/></clipPath></defs><g clip-path="url(#r)">'
-           f'{base}{cuerpo}</g></svg>')
-    open(os.path.join(DESTINO, f"{nombre}-{tema}.svg"), "w").write(svg)
+    for clave, nombre in TEXTOS[idioma]["botones"].items():
+        principal = clave == "web"
+        tinta = "#15171e" if principal else c["texto"]
+        color = tinta if principal else (marca(clave, tema) if clave in COLORES else c["rojo"])
+        dibujo = {"web": MIRA, "investigacion": SOBRE, "personal": SOBRE, "cti": FICHA}.get(clave) or ICONOS[clave]
+        ancho = round(medir(nombre, 17, MEDIA)) + 62
+        cuerpo = (f'<rect x="1" y="1" width="{ancho - 2}" height="42" rx="21" fill="{"#ffc20e" if principal else c["panel"]}" stroke="{"#ffc20e" if principal else c["borde"]}" stroke-width="1.500"/>'
+                  f'<path transform="translate(17 12.500) scale(.79)" fill="{color}" fill-rule="evenodd" d="{dibujo}"/>' + texto(nombre, 45, 28, 17, tinta, MEDIA))
+        guardar(f"boton-{clave}-{idioma}", tema, ancho, 44, nombre, cuerpo)
 
 
-def portada(tema):
+def idiomas(tema):
     c = TEMAS[tema]
-    cuerpo = relieve(1200, 600, 420, c)
-    cuerpo += texto("Richar Andre", 48, 122, 104, c["texto"], GRUESA, -.035)[0]
-    cuerpo += texto("Vilca Solorzano", 48, 218, 104, c["texto"], GRUESA, -.035)[0]
-    guardar("portada", tema, 1200, 600, "Richar Andre Vilca Solorzano", cuerpo)
+    for actual in ("en", "es"):
+        for clave, nombre in (("en", "English"), ("es", "Español")):
+            activo = actual == clave
+            cuerpo = (f'<rect x="1" y="1" width="98" height="34" rx="17" fill="{c["texto"] if activo else c["panel"]}" stroke="{c["texto"] if activo else c["borde"]}" stroke-width="1.500"/>'
+                      + texto(nombre, 50, 23.500, 16, c["fondo"] if activo else c["texto"], MEDIA, ancla="m"))
+            guardar(f"idioma-{clave}-{'si' if activo else 'no'}", tema, 100, 36, nombre, cuerpo)
 
 
-def pila(tema):
-    c, y, cuerpo = TEMAS[tema], 0, ""
-    for i, grupo in enumerate(PERFIL["herramientas"]):
-        if i:
-            cuerpo += f'<path d="M0 {y}H1200" stroke="{c["borde"]}"/>'
-        cuerpo += texto(grupo["nombre"]["en"], 0, y + 45, 21, c["texto"], MEDIA)[0]
-        x = 260
-        for clave in grupo["piezas"]:
-            nombre = PERFIL["nombres"][clave]
-            largo = texto(nombre, 0, 0, 19, "")[1] + 34
-            if x + largo > 1200:
-                x, y = 260, y + 44
-            cuerpo += f'<path transform="translate({x} {y + 26}) scale(1.04)" fill="{c["texto"]}" d="{ICONOS[clave]}"/>'
-            cuerpo += texto(nombre, x + 34, y + 45, 19, c["tenue"])[0]
-            x += largo + 30
-        y += 76
-    guardar("pila", tema, 1200, y, "Tech stack", cuerpo, fondo=False)
-
-
-SOBRE = "M2 4h20v16H2zm2.6 2L12 11.6 19.4 6zM4 7.9V18h16V7.9l-8 6z"
-GLOBO = "M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-1 2.6V8H8.3C8.9 6 9.9 4.400 11 3.600zm2 0c1.100.8 2.100 2.400 2.700 4.400H13zM6.200 8H4.100a9 9 0 0 1 3.300-3.700A13 13 0 0 0 6.200 8zm11.600 0a13 13 0 0 0-1.200-3.700A9 9 0 0 1 19.900 8zM3.200 10h2.700a20 20 0 0 0 0 4H3.200a9 9 0 0 1 0-4zm4.700 0H11v4H7.900a18 18 0 0 1 0-4zm5.100 0h3.100a18 18 0 0 1 0 4H13zm5.100 0h2.700a9 9 0 0 1 0 4h-2.700a20 20 0 0 0 0-4zM4.100 16h2.100c.3 1.400.7 2.700 1.200 3.700A9 9 0 0 1 4.100 16zm4.200 0H11v4.400c-1.100-.8-2.100-2.400-2.700-4.400zm4.700 0h2.700c-.6 2-1.600 3.600-2.700 4.400zm4.800 0h2.100a9 9 0 0 1-3.300 3.700c.5-1 .9-2.300 1.200-3.700z"
-FICHA = "M3 4h18v16H3zm2 2v12h14V6zm2 2h4v4H7zm6 0h4v2h-4zm0 3h4v2h-4zm-6 3h10v2H7z"
-BOTONES = [("web", "ginit.dev", GLOBO), ("investigacion", "Research email", SOBRE), ("personal", "Personal email", SOBRE), ("orcid", "ORCID", None),
-           ("scopus", "Scopus", None), ("wos", "Web of Science", None), ("researchgate", "ResearchGate", None), ("linkedin", "LinkedIn", None), ("cti", "CTI Vitae", FICHA)]
-
-
-def botones(tema):
+def proyectos(tema, idioma):
     c = TEMAS[tema]
-    for clave, nombre, dibujo in BOTONES:
-        relleno, tinta = (c["lago"], c["fondo"]) if clave == "web" else ("none", c["texto"])
-        ancho = round(texto(nombre, 0, 0, 16, "", MEDIA)[1]) + 58
-        cuerpo = (f'<rect x="1" y="1" width="{ancho - 2}" height="38" fill="{relleno}" stroke="{c["lago"] if clave == "web" else c["texto"]}" stroke-width="1.5"/>'
-                  f'<path transform="translate(14 11) scale(.75)" fill="{tinta}" fill-rule="evenodd" d="{dibujo or ICONOS[clave]}"/>')
-        cuerpo += texto(nombre, 42, 25.5, 16, tinta, MEDIA)[0]
-        guardar(f"boton-{clave}", tema, ancho, 40, nombre, cuerpo, fondo=False)
+    for clave, p in TEXTOS["proyectos"].items():
+        cuerpo = panel(0, 0, 592, 208, c) + f'<path d="M24 1.500H568" stroke="{c[p["tono"]]}" stroke-width="3"/>'
+        cuerpo += '<rect x="26" y="28" width="64" height="64" rx="14" fill="#fff"/>'
+        if p["logo"]:
+            datos = base64.b64encode(open(os.path.join(LOGOS, p["logo"]), "rb").read()).decode()
+            cuerpo += f'<image x="32" y="34" width="52" height="52" href="data:image/png;base64,{datos}"/>'
+        else:
+            cuerpo += f'<path transform="translate(38 40) scale(1.667)" fill="{COLORES[p["icono"]]}" d="{ICONOS[p["icono"]]}"/>'
+        cuerpo += texto(p["nombre"], 108, 57, 29, c["texto"], MEDIA) + texto(p["sello"][idioma], 108, 86, 18, c["tenue"])
+        cuerpo += parrafo(p["texto"][idioma], 28, 126, 20, c["texto"], 540, 28)
+        cuerpo += f'<circle cx="35" cy="183" r="7" fill="{p["color"]}"/>' + texto(p["lenguaje"], 50, 189, 17, c["tenue"], MEDIA)
+        guardar(f"proyecto-{clave}-{idioma}", tema, 592, 208, p["nombre"], cuerpo)
 
 
-def resultados(tema):
-    c, cuerpo = TEMAS[tema], ""
-    x0, x1, y0, y1 = 64, 500, 520, 84
+def resultados(tema, idioma):
+    c, t, cuerpo = TEMAS[tema], TEXTOS[idioma]["resultados"], ""
+    for i in (0, 1):
+        x = i * 608
+        cuerpo += panel(x, 0, 592, 660, c) + texto(t["titulos"][i], x + 26, 48, 26, c["texto"], MEDIA) + parrafo(t["notas"][i], x + 26, 78, 18, c["tenue"], 540, 24)
+    x0, x1, y0, y1 = 82, 560, 588, 124
     px = lambda v: x0 + (v + .5) / 1.5 * (x1 - x0)
     py = lambda v: y0 - (max(v, -.5) + .5) / 1.5 * (y0 - y1)
-    cuerpo += texto("Random tests make maps look better", 0, 28, 25, c["texto"], MEDIA)[0]
-    cuerpo += texto("422 comparisons from the meta-analysis", 0, 56, 17, c["tenue"])[0]
+    cuerpo += f'<path d="M{px(-.5):.1f} {py(-.5):.1f}L{px(1):.1f} {py(1):.1f}V{y0}Z" fill="{c["rojo"]}" fill-opacity=".1"/>'
     for v in (-.5, 0, .5, 1):
-        cuerpo += f'<path d="M{x0} {py(v):.1f}H{x1}" stroke="{c["borde"]}"/>'
-        cuerpo += texto(f"{v:.1f}", x0 - 40, py(v) + 5, 15, c["tenue"])[0] + texto(f"{v:.1f}", px(v) - 12, y0 + 24, 15, c["tenue"])[0]
-    for a, b, *_ in RESULTADOS["comparaciones"]:
-        cuerpo += f'<circle cx="{px(a):.1f}" cy="{py(b):.1f}" r="4" fill="{c["lago"] if a > b else c["tenue"]}" fill-opacity=".6"/>'
-    cuerpo += f'<path d="M{px(-.5):.1f} {py(-.5):.1f}L{px(1):.1f} {py(1):.1f}" stroke="{c["texto"]}" stroke-width="1.5"/>'
-    cuerpo += texto("R\u00b2 with a random test (across), in new places (up)", x0, y0 + 54, 16, c["tenue"])[0]
-    e0, e1, arriba = 770, 1180, 104
+        cuerpo += f'<path d="M{x0} {py(v):.1f}H{x1}" stroke="{c["guia"]}"/>' + texto(f"{v:.1f}", x0 - 10, py(v) + 6, 16, c["tenue"], ancla="f") + texto(f"{v:.1f}", px(v), y0 + 24, 16, c["tenue"], ancla="m")
+    for i, (a, b, *_) in enumerate(RESULTADOS["comparaciones"]):
+        cuerpo += f'<circle class="q" style="animation-delay:{(a + .5) * .8:.2f}s" cx="{px(a):.1f}" cy="{py(b):.1f}" r="4.500" fill="{c["rojo"] if a > b else c["cobalto"]}" fill-opacity=".62"/>'
+    cuerpo += f'<path d="M{px(-.5):.1f} {py(-.5):.1f}L{px(1):.1f} {py(1):.1f}" stroke="{c["texto"]}" stroke-width="2"/>'
+    cuerpo += f'<circle cx="{x0 + 18}" cy="142" r="6" fill="{c["cobalto"]}"/>' + texto(t["arriba"], x0 + 32, 148, 17, c["texto"], MEDIA)
+    cuerpo += f'<circle cx="{x0 + 18}" cy="170" r="6" fill="{c["rojo"]}"/>' + texto(t["abajo"], x0 + 32, 176, 17, c["texto"], MEDIA)
+    cuerpo += texto(t["ejex"], (x0 + x1) / 2, y0 + 52, 17, c["tenue"], ancla="m")
+    cuerpo += f'<g transform="translate(30 {(y0 + y1) / 2}) rotate(-90)">{texto(t["ejey"], 0, 0, 17, c["tenue"], ancla="m")}</g>'
+    e0, e1, arriba, paso = 752, 1160, 166, 38
     ex = lambda v: e0 + (v - .3) / .5 * (e1 - e0)
-    cuerpo += texto("Linear regression wins in 9 of 11 places", 620, 28, 25, c["texto"], MEDIA)[0]
-    x = 620
-    for marca, nombre in enumerate(("Linear regression", "Random forest", "Neural network", "Average")):
-        cuerpo += simbolo(marca, x + 6, 50, c)
-        x = texto(nombre, x + 18, 56, 16, c["tenue"])[1] + 18
-        cuerpo += texto(nombre, x - 18 - texto(nombre, 0, 0, 16, "")[1], 56, 16, c["tenue"])[0]
+    x = 634
+    for k, nombre in enumerate(t["metodos"]):
+        cuerpo += simbolo(k, x + 6, 118, c) + texto(nombre, x + 19, 124, 16.500, c["texto"], MEDIA)
+        x += medir(nombre, 16.500, MEDIA) + 40
     for v in (.3, .4, .5, .6, .7, .8):
-        cuerpo += f'<path d="M{ex(v):.1f} 84V{y0}" stroke="{c["borde"]}"/>' + texto(f"{v:.1f}", ex(v) - 11, y0 + 24, 15, c["tenue"])[0]
+        cuerpo += f'<path d="M{ex(v):.1f} 144V{y0}" stroke="{c["guia"]}"/>' + texto(f"{v:.1f}", ex(v), y0 + 24, 16, c["tenue"], ancla="m")
     for i, e in enumerate(sorted(RESULTADOS["estaciones"], key=lambda e: e["mlr"])):
-        y, valores = arriba + i * 39.5, (e["mlr"], e["rf"], e["mlp"], e["clima"])
-        cuerpo += texto(e["nombre"], 620, y + 6, 17, c["texto"])[0]
-        cuerpo += f'<path d="M{ex(min(valores)):.1f} {y}H{ex(max(valores)):.1f}" stroke="{c["tenue"]}"/>'
+        y, valores = arriba + i * paso, (e["mlr"], e["rf"], e["mlp"], e["clima"])
+        cuerpo += texto(e["nombre"], e0 - 18, y + 6, 17.500, c["texto"], ancla="f")
+        cuerpo += f'<path d="M{ex(min(valores)):.1f} {y}H{ex(max(valores)):.1f}" stroke="{c["borde"]}" stroke-width="7" stroke-linecap="round"/>'
         cuerpo += "".join(simbolo(k, ex(valores[k]), y, c) for k in (3, 1, 2, 0))
-    cuerpo += texto("Error of next month's temperature forecast, in \u00b0C", 770, y0 + 54, 16, c["tenue"])[0]
-    guardar("resultados", tema, 1200, 590, "Results from two studies", cuerpo, fondo=False)
+    cuerpo += texto(t["error"], (e0 + e1) / 2, y0 + 52, 17, c["tenue"], ancla="m")
+    guardar(f"resultados-{idioma}", tema, 1200, 660, t["titulos"][0], cuerpo, "", "@keyframes sale{from{opacity:0}}.q{animation:sale .5s both}")
 
 
-def simbolo(marca, x, y, c):
-    return (f'<circle cx="{x:.1f}" cy="{y}" r="6.5" fill="{c["lago"]}"/>',
-            f'<circle cx="{x:.1f}" cy="{y}" r="5" fill="{c["fondo"]}" stroke="{c["texto"]}" stroke-width="2"/>',
-            f'<rect x="{x - 4.5:.1f}" y="{y - 4.5}" width="9" height="9" fill="{c["texto"]}"/>',
-            f'<path d="M{x:.1f} {y - 7}v14" stroke="{c["texto"]}" stroke-width="2"/>')[marca]
+def simbolo(k, x, y, c):
+    return (f'<circle cx="{x:.1f}" cy="{y}" r="8" fill="{c["rojo"]}" stroke="{c["panel"]}" stroke-width="2"/>',
+            f'<path d="M{x:.1f} {y - 8}l8 8-8 8-8-8z" fill="{c["cobalto"]}" stroke="{c["panel"]}" stroke-width="2"/>',
+            f'<rect x="{x - 6:.1f}" y="{y - 6}" width="12" height="12" fill="{c["amarillo"]}" stroke="{c["panel"]}" stroke-width="2"/>',
+            f'<path d="M{x:.1f} {y - 8}v16" stroke="{c["texto"]}" stroke-width="3"/>')[k]
+
+
+METALES = {
+    "diamante": ("#f4fdff", "#9fe3f5", "#d9ccff", "#ffffff", "#12303d", "#6cc4de"),
+    "oro": ("#fff0b0", "#e8a90c", "#ffd95a", "#c98a00", "#2b1d00", "#a87400"),
+    "cobre": ("#ffd9bd", "#d0783f", "#f0a878", "#a9582a", "#2e1204", "#8f4a22"),
+    "plata": ("#ffffff", "#b9bec9", "#e6e8ee", "#989eab", "#1b1f29", "#868c99"),
+}
+
+
+def insignias():
+    dibujos = {
+        "visto": '<path d="M12.500 17l4 4 7-8" fill="none" stroke="{t}" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>',
+        "reloj": '<circle cx="18" cy="17" r="6.500" fill="none" stroke="{t}" stroke-width="2.200"/><path d="M18 13.500V17l2.500 1.800" fill="none" stroke="{t}" stroke-width="2" stroke-linecap="round"/>',
+        "medalla": '<path d="M18 9.500l2.200 4.700 5.100.6-3.800 3.500 1 5.100-4.500-2.500-4.500 2.500 1-5.100-3.800-3.500 5.100-.6z" fill="{t}"/>',
+        "gema": '<path d="M13 10h10l4 5-9 10-9-10z" fill="#fff" stroke="{t}" stroke-width="1.500" stroke-linejoin="round"/><path d="M9 15h18M13 10l2.500 5L18 25l2.500-10L23 10M15.500 15L18 10l2.500 5" fill="none" stroke="{t}" stroke-width="1.100" stroke-linejoin="round"/><path d="M15.500 15h5L18 25z" fill="#8fdcf2" opacity=".8"/>',
+    }
+    for clave, d in TEXTOS["insignias"].items():
+        m = METALES[d["metal"]]
+        for idioma in ("en", "es"):
+            ancho = round(medir(d[idioma], 15.500, MEDIA)) + 47
+            defs = (f'<linearGradient id="m" x2="1" y2="1"><stop offset="0" stop-color="{m[0]}"/><stop offset=".45" stop-color="{m[1]}"/><stop offset=".6" stop-color="{m[2]}"/><stop offset="1" stop-color="{m[3] if d["metal"] != "diamante" else "#a9e6f7"}"/></linearGradient>'
+                    '<linearGradient id="b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+                    f'<clipPath id="k"><rect x="1" y="1" width="{ancho - 2}" height="32" rx="9"/></clipPath>')
+            facetas = "".join(f'<path d="M{x} 1L{x + 24} 33H{x + 48}Z" fill="#fff" opacity=".38"/>' for x in range(-10, ancho, 52)) if d["metal"] == "diamante" else ""
+            cuerpo = (f'<g clip-path="url(#k)"><rect width="{ancho}" height="34" fill="url(#m)"/>{facetas}'
+                      f'<path class="brillo" d="M-46 34L-26 0H2L-18 34Z" fill="url(#b)"/></g>'
+                      f'<rect x="1" y="1" width="{ancho - 2}" height="32" rx="9" fill="none" stroke="{m[5]}" stroke-width="1.500"/><path d="M10 2.700H{ancho - 10}" stroke="#fff" stroke-opacity=".8"/>'
+                      + dibujos[d["icono"]].replace("{t}", m[4]) + texto(d[idioma], 34, 22.500, 15.500, m[4], MEDIA))
+            guardar(f"insignia-{clave}", idioma, ancho, 34, d[idioma], cuerpo, defs,
+                    f"@keyframes pasa{{0%,55%{{transform:translateX(0)}}85%,100%{{transform:translateX({ancho + 60}px)}}}}.brillo{{animation:pasa {5 if d['metal'] != 'diamante' else 3.5}s ease-in-out infinite}}")
 
 
 os.makedirs(DESTINO, exist_ok=True)
 for tema in TEMAS:
-    portada(tema)
-    pila(tema)
-    botones(tema)
-    resultados(tema)
+    idiomas(tema)
+    for idioma in ("en", "es"):
+        portada(tema, idioma)
+        pila(tema, idioma)
+        botones(tema, idioma)
+        proyectos(tema, idioma)
+        resultados(tema, idioma)
+insignias()
