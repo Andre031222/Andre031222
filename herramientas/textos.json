@@ -531,5 +531,141 @@
       "en": "Under review",
       "es": "En revisión"
     }
+  },
+  "aportes": {
+    "mapas": {
+      "linea": "investigacion",
+      "cifra": "373/422",
+      "nombre": "spatial-cv",
+      "es": [
+        "Muchos mapas hechos con IA parecen mejores de lo que son",
+        "En 373 de 422 comparaciones, el acierto baja al probar en lugares nuevos.",
+        "Aprendizaje automático"
+      ],
+      "en": [
+        "Many AI-made maps look better than they are",
+        "In 373 of 422 comparisons, accuracy drops when tested in new places.",
+        "Machine learning"
+      ]
+    },
+    "lagos": {
+      "linea": "investigacion",
+      "cifra": {
+        "es": "27 lagos",
+        "en": "27 lakes"
+      },
+      "nombre": "titicaca",
+      "es": [
+        "Dos satélites no ven el mismo lago",
+        "Landsat y Sentinel-2 siguen dando medidas distintas sobre el agua, aun armonizados.",
+        "Satélites"
+      ],
+      "en": [
+        "Two satellites do not see the same lake",
+        "Landsat and Sentinel-2 still measure water differently, even once harmonized.",
+        "Satellites"
+      ]
+    },
+    "alpacas": {
+      "linea": "investigacion",
+      "cifra": {
+        "es": "82 %",
+        "en": "82%"
+      },
+      "nombre": "alpacas",
+      "es": [
+        "Fotos repetidas que inflan los resultados",
+        "Esa parte de la prueba ya tenía copia en el entrenamiento. Abrimos 517 fotos auditadas.",
+        "Aprendizaje automático"
+      ],
+      "en": [
+        "Repeated photos that inflate results",
+        "That share of the test already had a copy in training. We opened 517 audited photos.",
+        "Machine learning"
+      ]
+    },
+    "faperu": {
+      "linea": "ambas",
+      "cifra": "221/221",
+      "logo": "faperu.png",
+      "nombre": "faperu",
+      "es": [
+        "Las encuestas del Perú, bien ponderadas",
+        "Diez fuentes oficiales en R. Reproduce las 221 cifras del INEI con que se comparó.",
+        "Datos abiertos"
+      ],
+      "en": [
+        "Peru's surveys, correctly weighted",
+        "Ten official sources in R. It reproduces all 221 INEI figures it was checked against.",
+        "Open data"
+      ]
+    },
+    "agroyachay": {
+      "linea": "ambas",
+      "cifra": "ESP32",
+      "logo": "agroyachay.png",
+      "nombre": "AgroYachay",
+      "es": [
+        "Decidir en la chacra con datos propios",
+        "Sensores de campo y modelos de lenguaje abiertos que funcionan en el lugar.",
+        "Sensores e IA"
+      ],
+      "en": [
+        "Farm decisions based on local data",
+        "Field sensors and open language models that run on site.",
+        "Sensors and AI"
+      ]
+    },
+    "citae": {
+      "linea": "ambas",
+      "cifra": "[1]",
+      "logo": "citae.png",
+      "nombre": "CITAE",
+      "es": [
+        "Una IA que muestra de dónde sacó cada frase",
+        "Cada respuesta lleva al pasaje del artículo que la respalda.",
+        "IA verificable"
+      ],
+      "en": [
+        "An AI that shows where each sentence comes from",
+        "Every answer leads to the passage of the paper that supports it.",
+        "Verifiable AI"
+      ]
+    },
+    "dnie": {
+      "linea": "ambas",
+      "cifra": {
+        "es": "5,7 %",
+        "en": "5.7%"
+      },
+      "logo": "signanywhere.png",
+      "nombre": "SignAnywhere",
+      "es": [
+        "El DNI electrónico casi no se usa para entrar a la web",
+        "Solo ese porcentaje de 140 profesionales lo había hecho. Creamos un programa para facilitarlo.",
+        "Identidad digital"
+      ],
+      "en": [
+        "Peru's electronic ID is hardly used to log in",
+        "Only that share of 140 professionals had done it. We built software to make it easier.",
+        "Digital identity"
+      ]
+    },
+    "cero": {
+      "linea": "desarrollo",
+      "cifra": "0",
+      "logo": "cero.png",
+      "nombre": "Cero",
+      "es": [
+        "Un framework de Java hecho en Puno",
+        "Cero dependencias en ejecución. Mueve el portal de la FINESI y otros sistemas universitarios.",
+        "Desarrollo full stack"
+      ],
+      "en": [
+        "A Java framework made in Puno",
+        "Zero runtime dependencies. It runs the FINESI portal and other university systems.",
+        "Full-stack development"
+      ]
+    }
   }
 }

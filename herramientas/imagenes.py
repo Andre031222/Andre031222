@@ -258,6 +258,23 @@ def logros(tema, idioma):
             "@keyframes pasa{0%,50%{transform:translateX(0)}85%,100%{transform:translateX(160px)}}.brillo{animation:pasa 5s ease-in-out infinite}")
 
 
+def aportes(tema, idioma):
+    c, ancho, alto = TEMAS[tema], 1200, 122
+    for clave, d in TEXTOS["aportes"].items():
+        titulo, detalle, area = d[idioma]
+        cifra = d["cifra"] if isinstance(d["cifra"], str) else d["cifra"][idioma]
+        tono = c[{"investigacion": "rojo", "ambas": "amarillo", "desarrollo": "cobalto"}[d["linea"]]]
+        cuerpo = min(48, 48 * 214 / medir(cifra, 48, GRUESA))
+        dibujo = (panel(0, 0, ancho, alto, c) + f'<path d="M1 24V98" stroke="{tono}" stroke-width="6"/>' + texto(cifra, 32, 61 + cuerpo * .36, cuerpo, tono, GRUESA)
+                  + f'<path d="M268 24V98" stroke="{c["borde"]}" stroke-width="1.500"/>' + texto(titulo, 292, 50, 23, c["texto"], MEDIA) + parrafo(detalle, 292, 78, 17, c["tenue"], 620, 22)
+                  + texto(d["nombre"], 1096, 57, 19, c["texto"], MEDIA, ancla="f") + texto(area, 1096, 82, 14, c["tenue"], MONO, ancla="f"))
+        if "logo" in d:
+            dibujo += f'<image href="data:image/png;base64,{base64.b64encode(open(os.path.join(LOGOS, d["logo"]), "rb").read()).decode()}" x="1114" y="31" width="60" height="60"/>'
+        else:
+            dibujo += f'<rect x="1114" y="31" width="60" height="60" rx="14" fill="{c["fondo"]}" stroke="{c["borde"]}"/><path transform="translate(1126 43) scale(1.500)" fill="{c["texto"]}" d="{ICONOS["github"]}"/>'
+        guardar(f"aporte-{clave}-{idioma}", tema, ancho, alto, f"{cifra}. {titulo}. {detalle}", dibujo)
+
+
 def pila(tema, idioma):
     c, cuerpo, y = TEMAS[tema], "", 0
     grupos, tonos = PERFIL["herramientas"], ("rojo", "cobalto", "violeta", "amarillo", "cobalto", "rojo")
@@ -416,6 +433,7 @@ for tema in TEMAS:
         portada(tema, idioma)
         terminal(tema, idioma)
         logros(tema, idioma)
+        aportes(tema, idioma)
         pila(tema, idioma)
         botones(tema, idioma)
         proyectos(tema, idioma)

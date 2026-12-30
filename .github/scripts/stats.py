@@ -54,8 +54,8 @@ for r in repos:
         langs[n] = (size + e["size"], color)
 
 TEMAS = {
-    "dark": {"panel": "#101015", "borde": "#2c2b33", "texto": "#ffffff", "tenue": "#b4b1bb", "tonos": ["#ffc20e", "#ff5a36", "#7385ff"], "suelo": "#1c1b22", "bajo": "#7a3b12", "alto": "#ffc20e"},
-    "light": {"panel": "#fffaf0", "borde": "#e2d5bf", "texto": "#15171e", "tenue": "#5d5a55", "tonos": ["#c25a00", "#c8371b", "#2338d6"], "suelo": "#efe6d5", "bajo": "#f0a878", "alto": "#c8371b"},
+    "dark": {"panel": "#101015", "borde": "#2c2b33", "texto": "#ffffff", "tenue": "#b4b1bb", "tonos": ["#ffc20e", "#ff5a36", "#7385ff"], "suelo": "#15172b", "bajo": "#1d2fa8", "alto": "#5f8bff", "cumbre": "#ffc20e"},
+    "light": {"panel": "#fffaf0", "borde": "#e2d5bf", "texto": "#15171e", "tenue": "#5d5a55", "tonos": ["#c25a00", "#c8371b", "#2338d6"], "suelo": "#e4e8f8", "bajo": "#9fb0fa", "alto": "#1226c4", "cumbre": "#e87a16"},
 }
 IDIOMAS = {
     "en": ["contributions in the last year", "commits, private work included", "public repositories", "Code by language, public repositories", "A year of work, day by day", "best day"],
@@ -80,13 +80,13 @@ def mezcla(a, b, t):
 def calendario(c, textos):
     dibujo = (f'<rect x="1" y="1" width="1198" height="498" rx="16" fill="{c["panel"]}" stroke="{c["borde"]}" stroke-width="1.5"/>'
               f'<text x="26" y="44" font-size="22" font-weight="700" fill="{c["texto"]}">{textos[4]}</text>'
-              f'<text x="1174" y="44" font-size="20" text-anchor="end" fill="{c["tenue"]}">{textos[5]}: {maximo}</text>')
+              f'<text x="1174" y="44" font-size="20" text-anchor="end" font-weight="700" fill="{c["cumbre"]}">{textos[5]}: {maximo}</text>')
     for i, semana in enumerate(semanas):
         for j, valor in enumerate(semana):
             x, y = 150 + i * 18.4 - j * 14, 150 + i * 4.6 + j * 11
             fuerza = (valor / maximo) ** .5
             h = 3 + 88 * fuerza if valor else 2
-            techo = mezcla(c["bajo"], c["alto"], fuerza) if valor else c["suelo"]
+            techo = c["cumbre"] if valor == maximo else mezcla(c["bajo"], c["alto"], fuerza) if valor else c["suelo"]
             izq, der = mezcla(techo, "#000000", .38), mezcla(techo, "#000000", .2)
             a, b = (x + 16.4, y + 4.1), (x - 12, y + 9.4)
             d = (a[0] - 12, a[1] + 9.4)

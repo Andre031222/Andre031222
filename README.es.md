@@ -29,6 +29,19 @@ Busco una **maestría o un doctorado directo** donde continuar este trabajo.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-es-dark.svg"><img src="imagenes/logros-es-light.svg" width="100%" alt="Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, cinco proyectos de código abierto y cinco sistemas para la UNA Puno."></picture>
 
+## Lo que aporto
+
+Problemas reales, lo que encontramos o construimos y dónde usarlo. Cada franja es un enlace.
+
+<a href="https://github.com/Andre031222/spatial-cv-meta-analysis"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-mapas-es-dark.svg"><img src="imagenes/aporte-mapas-es-light.svg" width="100%" alt="373/422. Muchos mapas hechos con IA parecen mejores de lo que son. En 373 de 422 comparaciones, el acierto baja al probar en lugares nuevos."></picture></a>
+<a href="https://github.com/Andre031222/harmonized-titicaca-transparency"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-lagos-es-dark.svg"><img src="imagenes/aporte-lagos-es-light.svg" width="100%" alt="27 lagos. Dos satélites no ven el mismo lago. Landsat y Sentinel-2 siguen dando medidas distintas sobre el agua, aun armonizados."></picture></a>
+<a href="https://doi.org/10.1109/ACCESS.2026.3767067"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-alpacas-es-dark.svg"><img src="imagenes/aporte-alpacas-es-light.svg" width="100%" alt="82 %. Fotos repetidas que inflan los resultados. Esa parte de la prueba ya tenía copia en el entrenamiento. Abrimos 517 fotos auditadas."></picture></a>
+<a href="https://faperu.ftorres.org"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-faperu-es-dark.svg"><img src="imagenes/aporte-faperu-es-light.svg" width="100%" alt="221/221. Las encuestas del Perú, bien ponderadas. Diez fuentes oficiales en R. Reproduce las 221 cifras del INEI con que se comparó."></picture></a>
+<a href="https://agroyachay.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-agroyachay-es-dark.svg"><img src="imagenes/aporte-agroyachay-es-light.svg" width="100%" alt="ESP32. Decidir en la chacra con datos propios. Sensores de campo y modelos de lenguaje abiertos que funcionan en el lugar."></picture></a>
+<a href="https://citae.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-citae-es-dark.svg"><img src="imagenes/aporte-citae-es-light.svg" width="100%" alt="[1]. Una IA que muestra de dónde sacó cada frase. Cada respuesta lleva al pasaje del artículo que la respalda."></picture></a>
+<a href="https://signanywhere.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-dnie-es-dark.svg"><img src="imagenes/aporte-dnie-es-light.svg" width="100%" alt="5,7 %. El DNI electrónico casi no se usa para entrar a la web. Solo ese porcentaje de 140 profesionales lo había hecho. Creamos un programa para facilitarlo."></picture></a>
+<a href="https://cero.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-cero-es-dark.svg"><img src="imagenes/aporte-cero-es-light.svg" width="100%" alt="0. Un framework de Java hecho en Puno. Cero dependencias en ejecución. Mueve el portal de la FINESI y otros sistemas universitarios."></picture></a>
+
 ## Investigación
 
 ### Lo que he encontrado

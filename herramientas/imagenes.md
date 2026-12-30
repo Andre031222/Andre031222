@@ -40,3 +40,5 @@ Pasar su fila a la tabla de publicados en los dos README, cambiar la insignia y 
 - `logros-*`: medallas propias, agrupadas en investigación y desarrollo, en `herramientas/textos.json`, clave `logros`. No son los logros de GitHub, que los otorga la plataforma.
 - `calendario-*`: relieve de las contribuciones del último año. Lo dibuja `.github/scripts/stats.py` cada día.
 - `herramientas/mono.woff2`: recorte de JetBrains Mono, con licencia SIL Open Font License 1.1.
+- `aporte-*`: franjas de «Lo que aporto», en `herramientas/textos.json`, clave `aportes`. El borde es rojo en investigación, azul en desarrollo y amarillo cuando une las dos.
+- La actividad usa azul real; el mejor día y la serpiente van en dorado.

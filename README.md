@@ -29,6 +29,19 @@ I am looking for a **master's or direct PhD** where I can continue this work.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-en-dark.svg"><img src="imagenes/logros-en-light.svg" width="100%" alt="Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: 16 systems online, two original frameworks, five open-source projects and five systems for UNA Puno."></picture>
 
+## What I contribute
+
+Real problems, what we found or built, and where to use it. Each strip is a link.
+
+<a href="https://github.com/Andre031222/spatial-cv-meta-analysis"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-mapas-en-dark.svg"><img src="imagenes/aporte-mapas-en-light.svg" width="100%" alt="373/422. Many AI-made maps look better than they are. In 373 of 422 comparisons, accuracy drops when tested in new places."></picture></a>
+<a href="https://github.com/Andre031222/harmonized-titicaca-transparency"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-lagos-en-dark.svg"><img src="imagenes/aporte-lagos-en-light.svg" width="100%" alt="27 lakes. Two satellites do not see the same lake. Landsat and Sentinel-2 still measure water differently, even once harmonized."></picture></a>
+<a href="https://doi.org/10.1109/ACCESS.2026.3767067"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-alpacas-en-dark.svg"><img src="imagenes/aporte-alpacas-en-light.svg" width="100%" alt="82%. Repeated photos that inflate results. That share of the test already had a copy in training. We opened 517 audited photos."></picture></a>
+<a href="https://faperu.ftorres.org"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-faperu-en-dark.svg"><img src="imagenes/aporte-faperu-en-light.svg" width="100%" alt="221/221. Peru's surveys, correctly weighted. Ten official sources in R. It reproduces all 221 INEI figures it was checked against."></picture></a>
+<a href="https://agroyachay.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-agroyachay-en-dark.svg"><img src="imagenes/aporte-agroyachay-en-light.svg" width="100%" alt="ESP32. Farm decisions based on local data. Field sensors and open language models that run on site."></picture></a>
+<a href="https://citae.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-citae-en-dark.svg"><img src="imagenes/aporte-citae-en-light.svg" width="100%" alt="[1]. An AI that shows where each sentence comes from. Every answer leads to the passage of the paper that supports it."></picture></a>
+<a href="https://signanywhere.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-dnie-en-dark.svg"><img src="imagenes/aporte-dnie-en-light.svg" width="100%" alt="5.7%. Peru's electronic ID is hardly used to log in. Only that share of 140 professionals had done it. We built software to make it easier."></picture></a>
+<a href="https://cero.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-cero-en-dark.svg"><img src="imagenes/aporte-cero-en-light.svg" width="100%" alt="0. A Java framework made in Puno. Zero runtime dependencies. It runs the FINESI portal and other university systems."></picture></a>
+
 ## Research
 
 ### What I have found
