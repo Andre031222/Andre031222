@@ -10,12 +10,15 @@ Cada imagen tiene una versión `dark` y otra `light`, en inglés (`en`) y en esp
 
 ## Insignias
 
-| Insignia | Metal |
-|---|---|
-| Scopus Q1 | Diamante |
-| Publicado y Scopus Q2 | Oro |
-| Scopus Q3 | Cobre |
-| En revisión y corrección enviada | Plata |
+| Insignia | Metal | Dónde va |
+|---|---|---|
+| Q1 | Diamante | Bajo la revista |
+| Q2 | Oro | Bajo la revista |
+| Q3 | Cobre | Bajo la revista |
+| Publicado | Oro | Estado |
+| En revisión | Plata | Estado |
+
+El sello es el mejor cuartil de la revista en Scimago (SJR 2025) y solo lo llevan los artículos publicados; los manuscritos en revisión no muestran cuartil. Conviene revisarlo cada año, cuando Scimago publica los datos nuevos.
 
 Sirven para los dos temas, por eso no llevan `dark` ni `light`.
 
@@ -25,8 +28,8 @@ Se necesita Python con `fonttools` y `brotli`, y la fuente Archivo (licencia OFL
 
     python herramientas/imagenes.py archivo.woff2 imagenes
 
-Los textos y las cifras de la portada están en `herramientas/textos.json`, los colores de marca en `herramientas/colores.json` y los iconos de Simple Icons (CC0) en `herramientas/iconos.json`. El relieve sale de `herramientas/relieve.json`, con elevación de Terrain Tiles (Mapzen, en AWS Open Data).
+Los textos de la portada están en `herramientas/textos.json`, sus cifras en la función `portada` de `herramientas/imagenes.py`, los colores de marca en `herramientas/colores.json` y los iconos de Simple Icons (CC0) en `herramientas/iconos.json`. El relieve sale de `herramientas/relieve.json`, con elevación de Terrain Tiles (Mapzen, en AWS Open Data).
 
 ## Al publicarse un artículo
 
-Pasar su fila a la tabla de publicados en los dos README, cambiar la insignia y actualizar las cifras de la portada en `herramientas/textos.json`.
+Pasar su fila a la tabla de publicados en los dos README, cambiar la insignia y actualizar las cifras en la función `portada`.

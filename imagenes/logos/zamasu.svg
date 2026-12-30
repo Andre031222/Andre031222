@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144" role="img" aria-label="Lobo alfa">
+<rect width="144" height="144" rx="30" fill="#0c0c12"/>
+<path d="M30 14L55 44H89L114 14L121 62L132 84L113 92L104 112L86 122L72 134L58 122L40 112L31 92L12 84L23 62Z" fill="#8f1420"/>
+<path d="M30 14L55 44L72 50L89 44L114 14L117 60L100 72L92 98L72 110L52 98L44 72L27 60Z" fill="#e5283a"/>
+<path d="M36 31L50 48L36 58ZM108 31L94 48L108 58Z" fill="#3a0a12"/>
+<path d="M72 40L82 62L77 88H67L62 62Z" fill="#ff5a5f"/>
+<path d="M27 60L44 72L52 98L58 122L40 112L31 92L12 84ZM117 60L100 72L92 98L86 122L104 112L113 92L132 84Z" fill="#b81c2c"/>
+<path d="M52 98L67 88H77L92 98L86 122L72 134L58 122Z" fill="#f7e9e4"/>
+<path d="M62 92H82L79 102L72 107L65 102Z" fill="#0c0c12"/>
+<path d="M72 107V115M72 115L61 119M72 115L83 119" stroke="#0c0c12" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M41 63L63 73L59 80L48 77ZM103 63L81 73L85 80L96 77Z" fill="#0c0c12"/>
+<path d="M48 69L60 74L57 77L51 75ZM96 69L84 74L87 77L93 75Z" fill="#ffc20e"/>
+</svg>

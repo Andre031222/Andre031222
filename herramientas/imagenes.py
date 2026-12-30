@@ -183,7 +183,7 @@ def portada(tema, idioma):
         dibujo += f'<g class="f{" f1" if not i else ""}" style="animation-delay:{i * 4.5 - .6:.1f}s">{texto(frase, 54, 240, 27, c["amarillo"] if noche else c["rojo"], MEDIA)}</g>'
     dibujo += texto(t["lugar"], 54, 278, 21, c["texto"])
     x = 52
-    for valor, nombre, tono in zip(("8", "1", "4", "12"), t["cifras"], ("amarillo", "rojo", "cobalto", "violeta")):
+    for valor, nombre, tono in zip(("8", "1", "4", "16"), t["cifras"], ("amarillo", "rojo", "cobalto", "violeta")):
         largo = max(medir(nombre, 18, MEDIA), 60) + 40
         dibujo += (f'<rect x="{x}" y="488" width="{largo:.0f}" height="98" rx="14" fill="{c["fondo"]}" fill-opacity="{.86 if noche else .94}" stroke="{c["borde"]}"/>'
                    + texto(valor, x + 20, 540, 46, c[tono], GRUESA) + texto(nombre, x + 20, 569, 18, c["texto"], MEDIA))
@@ -301,6 +301,23 @@ METALES = {
 }
 
 
+def sello(clave, d, dibujos):
+    m = METALES[d["metal"]]
+    corte = 74
+    ancho = round(corte + medir(d["es"], 15, MEDIA) + 24)
+    defs = (f'<linearGradient id="m" x2="1" y2="1"><stop offset="0" stop-color="{m[0]}"/><stop offset=".45" stop-color="{m[1]}"/><stop offset=".6" stop-color="{m[2]}"/><stop offset="1" stop-color="{m[3] if d["metal"] != "diamante" else "#a9e6f7"}"/></linearGradient>'
+            '<linearGradient id="b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="k"><path d="M10 1H{corte + 8}L{corte - 4} 33H10A9 9 0 0 1 1 24V10A9 9 0 0 1 10 1Z"/></clipPath>')
+    facetas = "".join(f'<path d="M{x} 1L{x + 24} 33H{x + 48}Z" fill="#fff" opacity=".38"/>' for x in range(-10, corte, 52)) if d["metal"] == "diamante" else ""
+    cuerpo = (f'<rect x="1" y="1" width="{ancho - 2}" height="32" rx="9" fill="#15151d"/>'
+              f'<g clip-path="url(#k)"><rect width="{corte + 10}" height="34" fill="url(#m)"/>{facetas}<path class="brillo" d="M-46 34L-26 0H2L-18 34Z" fill="url(#b)"/></g>'
+              f'<rect x="1" y="1" width="{ancho - 2}" height="32" rx="9" fill="none" stroke="{m[1]}" stroke-width="1.500"/>'
+              + dibujos[d["icono"]].replace("{t}", m[4]) + texto(d["sello"], 33, 24, 20, m[4], GRUESA) + texto(d["es"], corte + 12, 22.500, 15, m[0], MEDIA))
+    for idioma in ("en", "es"):
+        guardar(f"insignia-{clave}", idioma, ancho, 34, f'Scopus {d["sello"]}', cuerpo, defs,
+                f"@keyframes pasa{{0%,55%{{transform:translateX(0)}}85%,100%{{transform:translateX({corte + 60}px)}}}}.brillo{{animation:pasa {5 if d['metal'] != 'diamante' else 3.5}s ease-in-out infinite}}")
+
+
 def insignias():
     dibujos = {
         "visto": '<path d="M12.500 17l4 4 7-8" fill="none" stroke="{t}" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -309,6 +326,9 @@ def insignias():
         "gema": '<path d="M13 10h10l4 5-9 10-9-10z" fill="#fff" stroke="{t}" stroke-width="1.500" stroke-linejoin="round"/><path d="M9 15h18M13 10l2.500 5L18 25l2.500-10L23 10M15.500 15L18 10l2.500 5" fill="none" stroke="{t}" stroke-width="1.100" stroke-linejoin="round"/><path d="M15.500 15h5L18 25z" fill="#8fdcf2" opacity=".8"/>',
     }
     for clave, d in TEXTOS["insignias"].items():
+        if "sello" in d:
+            sello(clave, d, dibujos)
+            continue
         m = METALES[d["metal"]]
         for idioma in ("en", "es"):
             ancho = round(medir(d[idioma], 15.500, MEDIA)) + 47
