@@ -1,0 +1,598 @@
+{
+ "obras": [
+  {
+   "id": "alpacas",
+   "tema": "agro",
+   "titulo": "Near-Duplicate Leakage and Auto-Label Reliability in Image Datasets Assembled From Public Sources: An Audited Benchmark for Alpaca Detection",
+   "revista": "IEEE Access",
+   "anio": "2026",
+   "doi": "10.1109/ACCESS.2026.3767067",
+   "codigo": "https://github.com/Andre031222/data-integrity-vision-language-auto-labelling",
+   "resumen": {
+    "es": "El 82 % de las imágenes de una prueba aleatoria tenía una copia en el entrenamiento. El trabajo publica un banco abierto y auditado de 517 fotografías.",
+    "en": "82% of the images in a random test split had a copy in training. The paper releases an open, audited benchmark of 517 photographs."
+   },
+   "autores": [
+    "Dina Maribel Yana-Yucra",
+    "Richar Andre Vilca-Solorzano",
+    "Leonid Aleman-Gonzales",
+    "Cristian Daniel Ccopa-Acero",
+    "Vladimiro Ibañez-Quispe"
+   ],
+   "bibtex": "@article{Yana_Yucra_2026,\n  title = {Near-Duplicate Leakage and Auto-Label Reliability in Image Datasets Assembled From Public Sources: An Audited Benchmark for Alpaca Detection},\n  author = {Yana-Yucra, Dina Maribel and Vilca-Solorzano, Richar Andre and Aleman-Gonzales, Leonid and Ccopa-Acero, Cristian Daniel and Ibañez-Quispe, Vladimiro},\n  journal = {IEEE Access},\n  year = {2026},\n  doi = {10.1109/access.2026.3767067},\n  issn = {2169-3536}\n}"
+  },
+  {
+   "id": "agrocommish",
+   "tema": "agro",
+   "titulo": "A Plug-and-Play Desktop Tool for End-to-End Manufacturing and Commissioning of ESP32-Based Agricultural IoT Sensor Nodes",
+   "revista": "SoftwareX 37, 103305",
+   "anio": "2026",
+   "doi": "10.1016/j.softx.2026.103305",
+   "codigo": "https://github.com/Andre031222/agrocommish",
+   "resumen": {
+    "es": "Una aplicación de escritorio que graba, configura y prueba por lotes los sensores agrícolas con ESP32.",
+    "en": "A desktop application that flashes, configures and tests ESP32 agricultural sensors in batches."
+   },
+   "autores": [
+    "Richar Andre Vilca-Solorzano",
+    "Dina Maribel Yana-Yucra",
+    "Renato Quispe-Vargas",
+    "Vladimiro Ibañez-Quispe",
+    "Fred Torres-Cruz"
+   ],
+   "bibtex": "@article{Vilca_Solorzano_2027,\n  title = {A plug-and-play desktop tool for end-to-end manufacturing and commissioning of ESP32-based agricultural IoT sensor nodes},\n  author = {Vilca-Solorzano, Richar Andre and Yana-Yucra, Dina Maribel and Quispe-Vargas, Renato and Ibañez-Quispe, Vladimiro and Torres-Cruz, Fred},\n  journal = {SoftwareX},\n  volume = {37},\n  pages = {103305},\n  year = {2027},\n  doi = {10.1016/j.softx.2026.103305},\n  issn = {2352-7110}\n}"
+  },
+  {
+   "id": "agroyachay",
+   "tema": "agro",
+   "titulo": "AgroYachay: An Open-Source IoT and Large-Language-Model Platform Supporting Agronomic and Economic Decision-Making for Andean Smallholders",
+   "revista": "SoftwareX 36, 103037",
+   "anio": "2026",
+   "doi": "10.1016/j.softx.2026.103037",
+   "codigo": "https://github.com/Andre031222/agroyachay",
+   "resumen": {
+    "es": "Plataforma abierta que une sensores de campo y modelos de lenguaje locales para apoyar decisiones agrícolas en los Andes.",
+    "en": "An open platform that joins field sensors and local language models to support farming decisions in the Andes."
+   },
+   "autores": [
+    "Fred Torres-Cruz",
+    "Richar Andre Vilca-Solorzano",
+    "Dina Maribel Yana-Yucra",
+    "Vladimiro Ibañez-Quispe",
+    "Eduardo Leuman Fuentes-Navarro"
+   ],
+   "bibtex": "@article{Torres_Cruz_2026,\n  title = {AgroYachay: An open-source IoT and large-language-model platform supporting agronomic and economic decision-making for Andean smallholders},\n  author = {Torres-Cruz, Fred and Vilca-Solorzano, Richar Andre and Yana-Yucra, Dina Maribel and Ibañez-Quispe, Vladimiro and Fuentes-Navarro, Eduardo Leuman},\n  journal = {SoftwareX},\n  volume = {36},\n  pages = {103037},\n  year = {2026},\n  doi = {10.1016/j.softx.2026.103037},\n  issn = {2352-7110}\n}"
+  },
+  {
+   "id": "citae",
+   "tema": "software",
+   "titulo": "CITAE: A Passage-Verifiable Retrieval-Augmented Generation Platform for Researchers and Thesis Writers",
+   "revista": "Informatica 50(15)",
+   "anio": "2026",
+   "doi": "10.31449/inf.v50i15.15471",
+   "codigo": "https://github.com/Andre031222/Citae-Ginit",
+   "resumen": {
+    "es": "Cada respuesta generada se puede comprobar en el pasaje exacto del artículo del que salió.",
+    "en": "Every generated answer can be checked against the exact passage of the article it came from."
+   },
+   "autores": [
+    "Richar Andre Vilca-Solorzano",
+    "Dina Maribel Yana-Yucra",
+    "Fred Torres-Cruz",
+    "Milton Vladimir Mamani-Calisaya",
+    "Alain Paul Herrera-Urtiaga",
+    "Vladimiro Ibañez-Quispe"
+   ],
+   "bibtex": "@article{Vilca_Solorzano_2026,\n  title = {CITAE: A Passage-Verifiable Retrieval-Augmented Generation Platform for Researchers and Thesis Writers},\n  author = {Vilca-Solorzano, Richar Andre and Yana-Yucra, Dina Maribel and Torres-Cruz, Fred and Mamani-Calisaya, Milton Vladimir and Herrera-Urtiaga, Alain Paul and Ibañez-Quispe, Vladimiro},\n  journal = {Informatica},\n  volume = {50},\n  number = {15},\n  year = {2026},\n  doi = {10.31449/inf.v50i15.15471},\n  issn = {0350-5596}\n}"
+  },
+  {
+   "id": "hpc",
+   "tema": "software",
+   "titulo": "Machine Learning-Based Runtime Prediction and Energy Optimization for HPC Job Scheduling Using the NREL Eagle Supercomputer Dataset",
+   "revista": "Informatica 50(15)",
+   "anio": "2026",
+   "doi": "10.31449/inf.v50i15.15344",
+   "codigo": "https://github.com/rntvargas/hpc-runtime-prediction",
+   "resumen": {
+    "es": "Predicción del tiempo de ejecución con 7.3 millones de trabajos del supercomputador Eagle.",
+    "en": "Runtime prediction with 7.3 million jobs from the Eagle supercomputer."
+   },
+   "autores": [
+    "Renato Quispe-Vargas",
+    "Dina Maribel Yana-Yucra",
+    "Richar Andre Vilca-Solorzano",
+    "Vladimiro Ibañez-Quispe",
+    "Fred Torres-Cruz"
+   ],
+   "bibtex": "@article{Quispe_Vargas_2026,\n  title = {Machine Learning-Based Runtime Prediction and Energy Optimization for HPC Job Scheduling Using the NREL Eagle Supercomputer Dataset},\n  author = {Quispe-Vargas, Renato and Yana-Yucra, Dina Maribel and Vilca-Solorzano, Richar Andre and Ibañez-Quispe, Vladimiro and Torres-Cruz, Fred},\n  journal = {Informatica},\n  volume = {50},\n  number = {15},\n  year = {2026},\n  doi = {10.31449/inf.v50i15.15344},\n  issn = {0350-5596}\n}"
+  },
+  {
+   "id": "temperatura",
+   "tema": "clima",
+   "titulo": "Multiple Linear Regression Outperforms Machine Learning for Monthly Temperature Forecasting across the Peruvian Altiplano",
+   "revista": "World Journal of Environmental Biosciences 15(3)",
+   "anio": "2026",
+   "doi": "10.51847/zMqqEu22RP",
+   "codigo": "https://github.com/Andre031222/monthly-temperature-forecasting-altiplano",
+   "resumen": {
+    "es": "En once series del Altiplano, una regresión lineal pronosticó mejor la temperatura mensual que los modelos de aprendizaje automático.",
+    "en": "Across eleven Altiplano series, a linear regression forecast monthly temperature better than machine-learning models."
+   },
+   "autores": [
+    "Leonel Coyla-Idme",
+    "Vidman Ruis Roque-Mamani",
+    "Smit Alexander Suni-Morales",
+    "Keysi Salcca-Lagar",
+    "Alex Arias-Ramírez",
+    "Antony Jhonatan Flores-Nina",
+    "Richar Andre Vilca-Solorzano"
+   ],
+   "bibtex": "@article{Coyla_Idme_2026,\n  title = {Multiple Linear Regression Outperforms Machine Learning for Monthly Temperature Forecasting across the Peruvian Altiplano},\n  author = {Coyla-Idme, Leonel and Roque-Mamani, Vidman Ruis and Suni-Morales, Smit Alexander and Salcca-Lagar, Keysi and Arias-Ramírez, Alex and Flores-Nina, Antony Jhonatan and Vilca-Solorzano, Richar Andre},\n  journal = {World Journal of Environmental Biosciences},\n  volume = {15},\n  number = {3},\n  pages = {102–112},\n  year = {2026},\n  doi = {10.51847/zmqqeu22rp},\n  issn = {2277-8047}\n}"
+  },
+  {
+   "id": "exoplanetas",
+   "tema": "espacio",
+   "titulo": "Physics-Informed Ensemble Learning for Exoplanet Transit Detection: Combining Box Least Squares, Attention-Based CNNs, and Gradient Boosting",
+   "revista": "Journal of Astrophysics and Astronomy 47, 53",
+   "anio": "2026",
+   "doi": "10.1007/s12036-026-10172-1",
+   "codigo": "https://github.com/Andre031222/ExoplanetHybridPipeline",
+   "resumen": {
+    "es": "Detecta el paso de un planeta frente a su estrella combinando física y aprendizaje automático, con un ROC-AUC de 0.9948.",
+    "en": "Detects a planet crossing its star by combining physics and machine learning, with a ROC-AUC of 0.9948."
+   },
+   "autores": [
+    "Richar Andre Vilca-Solorzano",
+    "Dina Maribel Yana-Yucra",
+    "Vladimiro Ibañez-Quispe",
+    "Fred Torres-Cruz"
+   ],
+   "bibtex": "@article{Vilca_Solorzano_2026,\n  title = {Physics-informed ensemble learning for exoplanet transit detection: Combining box least squares, attention-based CNNs, and gradient boosting},\n  author = {Vilca-Solorzano, Richar Andre and Yana-Yucra, Dina Maribel and Ibañez-Quispe, Vladimiro and Torres-Cruz, Fred},\n  journal = {Journal of Astrophysics and Astronomy},\n  volume = {47},\n  number = {2},\n  year = {2026},\n  doi = {10.1007/s12036-026-10172-1},\n  issn = {0973-7758}\n}"
+  },
+  {
+   "id": "heladas",
+   "tema": "clima",
+   "titulo": "Comparative Analysis of Statistical, Machine Learning, and Deep Learning Approaches for Frost Prediction in the Peruvian Altiplano",
+   "revista": "IJACSA 16(9)",
+   "anio": "2025",
+   "doi": "10.14569/IJACSA.2025.0160992",
+   "codigo": "https://github.com/Andre031222/frost-prediction-altiplano-puno",
+   "resumen": {
+    "es": "Comparación de doce modelos para anticipar heladas y temperaturas mínimas en Puno.",
+    "en": "A comparison of twelve models for anticipating frost and minimum temperatures in Puno."
+   },
+   "autores": [
+    "Fred Torres-Cruz",
+    "Dina Maribel Yana-Yucra",
+    "Richar Andre Vilca-Solorzano"
+   ],
+   "bibtex": "@article{Torres_Cruz_2025,\n  title = {Comparative Analysis of Statistical, Machine Learning, and Deep Learning Approaches for Frost Prediction in the Peruvian Altiplano},\n  author = {Torres-Cruz, Fred and Yana-Yucra, Dina Maribel and Vilca-Solorzano, Richar Andre},\n  journal = {International Journal of Advanced Computer Science and Applications},\n  volume = {16},\n  number = {9},\n  year = {2025},\n  doi = {10.14569/ijacsa.2025.0160992},\n  issn = {2158-107X}\n}"
+  },
+  {
+   "id": "libro",
+   "tema": "software",
+   "tipo": "libro",
+   "titulo": "Firma con tarjeta inteligente DNIe y vinculación de dominio en el Perú",
+   "revista": "Libro, Fondo Editorial UNAMBA",
+   "anio": "2026",
+   "doi": "10.57166/libro.n3.2026",
+   "codigo": null,
+   "resumen": {
+    "es": "Libro sobre la firma digital con el DNI electrónico peruano y su vínculo con el sitio web que la pide.",
+    "en": "A book, in Spanish, on digital signatures with the Peruvian electronic ID card and how they are bound to the website that requests them."
+   },
+   "autores": [
+    "Ramiro Pedro Laura Murillo",
+    "Ecler Mamani Vilca",
+    "Richar Andre Vilca Solorzano",
+    "Kely Segundo Villa"
+   ],
+   "bibtex": "@book{Laura_Murillo_2026,\n  title = {Firma con tarjeta inteligente DNIe y vinculación de dominio en el Perú},\n  author = {Laura Murillo, Ramiro Pedro and Mamani Vilca, Ecler and Vilca Solorzano, Richar Andre and Segundo Villa, Kely},\n  publisher = {Universidad Nacional Micaela Bastidas de Apurímac},\n  year = {2026},\n  isbn = {9786124689086},\n  doi = {10.57166/libro.n3.2026}\n}"
+  },
+  {
+   "id": "titicaca",
+   "tema": "clima",
+   "titulo": "Harmonized Landsat–Sentinel-2 Separability over Lakes and Campaign-Level Validation of Satellite Secchi Depth in Lake Titicaca",
+   "revista": "Physics and Chemistry of the Earth",
+   "anio": "2026",
+   "doi": null,
+   "codigo": "https://github.com/Andre031222/harmonized-titicaca-transparency",
+   "resumen": {
+    "es": "Mide desde el satélite la transparencia del Titicaca y examina en 27 lagos si los dos sensores son intercambiables sobre el agua.",
+    "en": "Measures the transparency of Lake Titicaca from space and tests in 27 lakes whether the two sensors are interchangeable over water."
+   }
+  },
+  {
+   "id": "llamas",
+   "tema": "agro",
+   "titulo": "Machine Learning Prediction of Live Weight from Zoometric Measurements in Ch'acu and K'ara Llamas of the Puno Region, Peru",
+   "revista": "Smart Agricultural Technology",
+   "anio": "2026",
+   "doi": null,
+   "codigo": "https://github.com/Andre031222/ml-live-weight-zoometric-chacu-kara-llamas",
+   "resumen": {
+    "es": "Estima el peso de una llama a partir de medidas corporales, con once modelos y 240 animales.",
+    "en": "Estimates the weight of a llama from body measurements, with eleven models and 240 animals."
+   }
+  },
+  {
+   "id": "papa",
+   "tema": "agro",
+   "titulo": "Mapping Potato Suitability and Its Uncertainty across the Districts of Peru with a Calibrated Bayesian Model",
+   "revista": "",
+   "anio": "2026",
+   "doi": null,
+   "codigo": "https://github.com/Andre031222/areal-conformal-potato-peru",
+   "resumen": {
+    "es": "Un mapa de aptitud para la papa en 1783 distritos que también indica cuánta confianza merece cada resultado.",
+    "en": "A potato suitability map of 1,783 districts that also states how much confidence each result deserves."
+   }
+  },
+  {
+   "id": "metaanalisis",
+   "tema": "clima",
+   "titulo": "Random Cross-Validation Overestimates the Accuracy of Machine-Learning Environmental Maps: A Meta-Analysis of 266 Studies",
+   "revista": "",
+   "anio": "2026",
+   "doi": null,
+   "codigo": "https://github.com/Andre031222/spatial-cv-meta-analysis",
+   "resumen": {
+    "es": "Reúne 266 estudios y muestra que la validación aleatoria infla el R² de los mapas ambientales en 0.21.",
+    "en": "Brings together 266 studies and shows that random validation inflates the R² of environmental maps by 0.21."
+   }
+  }
+ ],
+ "sistemas": [
+  {
+   "nombre": "Citae",
+   "url": "https://citae.ginit.dev",
+   "texto": {
+    "es": "Busca, lee, verifica y cita literatura científica.",
+    "en": "Search, read, verify and cite scientific literature."
+   },
+   "logo": "citae.png",
+   "hecho": [
+    "javascript",
+    "react",
+    "express",
+    "postgresql"
+   ]
+  },
+  {
+   "nombre": "Cero",
+   "url": "https://cero.ginit.dev",
+   "texto": {
+    "es": "Framework web para Java 25, sin dependencias en ejecución.",
+    "en": "Web framework for Java 25 with no runtime dependencies."
+   },
+   "logo": "cero.png",
+   "hecho": [
+    "java",
+    "javascript"
+   ]
+  },
+  {
+   "nombre": "JxMVC",
+   "url": "https://jxmvc.ginit.dev",
+   "texto": {
+    "es": "Framework MVC para Jakarta EE en un solo JAR.",
+    "en": "MVC framework for Jakarta EE in a single JAR."
+   },
+   "logo": "jxmvc.png",
+   "hecho": [
+    "java"
+   ]
+  },
+  {
+   "nombre": "Colmena",
+   "url": "https://colmena.ginit.dev",
+   "texto": {
+    "es": "Carpetas compartidas en tiempo real para personas y agentes de IA.",
+    "en": "Real-time shared folders for people and AI agents."
+   },
+   "logo": "colmena.svg",
+   "hecho": [
+    "svelte",
+    "rust",
+    "typescript"
+   ]
+  },
+  {
+   "nombre": "Itera",
+   "url": "https://itera.ginit.dev",
+   "texto": {
+    "es": "Plataforma para aprender a programar con problemas y concursos.",
+    "en": "A platform for learning to program with problems and contests."
+   },
+   "logo": "itera.png",
+   "hecho": [
+    "typescript",
+    "rust"
+   ]
+  },
+  {
+   "nombre": "Pagui",
+   "url": "https://pagui.ginit.dev",
+   "texto": {
+    "es": "Punto de venta con boletas y facturas electrónicas del Perú.",
+    "en": "Point of sale with electronic invoicing for Peru."
+   },
+   "logo": "pagui.png",
+   "hecho": [
+    "rust",
+    "javascript"
+   ]
+  },
+  {
+   "nombre": "Markov",
+   "url": "https://markov.ginit.dev",
+   "texto": {
+    "es": "Gestión de la investigación científica para universidades públicas.",
+    "en": "Research management for public universities."
+   },
+   "logo": "markov.png",
+   "hecho": [
+    "java",
+    "typescript"
+   ]
+  },
+  {
+   "nombre": "SignAnywhere",
+   "url": "https://signanywhere.ginit.dev",
+   "texto": {
+    "es": "Firma digital de PDF para Windows, macOS y Linux.",
+    "en": "PDF digital signing for Windows, macOS and Linux."
+   },
+   "logo": "signanywhere.png",
+   "hecho": [
+    "javascript"
+   ]
+  },
+  {
+   "nombre": "faperu",
+   "url": "https://faperu.ftorres.org",
+   "texto": {
+    "es": "Las encuestas oficiales del Perú, listas para analizar en R. Con Fred Torres-Cruz.",
+    "en": "Peru's official surveys, ready to analyse in R. With Fred Torres-Cruz."
+   },
+   "logo": "faperu.png",
+   "hecho": [
+    "r",
+    "rust",
+    "svelte",
+    "typescript"
+   ]
+  },
+  {
+   "nombre": "ZamasuHub",
+   "url": "https://sune.ginit.dev",
+   "texto": {
+    "es": "Verificación de grados y títulos universitarios.",
+    "en": "Verification of university degrees."
+   },
+   "logo": "zamasu.png",
+   "hecho": [
+    "express",
+    "next",
+    "postgresql"
+   ]
+  },
+  {
+   "nombre": "AgroYachay",
+   "url": "https://agroyachay.ginit.dev",
+   "texto": {
+    "es": "Sensores e inteligencia artificial para el agricultor andino.",
+    "en": "Sensors and artificial intelligence for Andean farmers."
+   },
+   "logo": "agroyachay.png",
+   "hecho": [
+    "rust",
+    "typescript",
+    "next",
+    "postgresql",
+    "cpp"
+   ]
+  },
+  {
+   "nombre": "Portal FINESI",
+   "url": "https://finesi.pe",
+   "texto": {
+    "es": "Portal de la Facultad de Ingeniería Estadística e Informática.",
+    "en": "Website of the Faculty of Statistical and Computer Engineering."
+   },
+   "logo": "finesi.png",
+   "hecho": [
+    "typescript",
+    "next"
+   ]
+  }
+ ],
+ "lugares": [
+  {
+   "id": "puno",
+   "lon": -70.02,
+   "lat": -15.84,
+   "nombre": {
+    "es": "Heladas y temperatura en Puno",
+    "en": "Frost and temperature in Puno"
+   },
+   "obras": [
+    "heladas",
+    "temperatura"
+   ]
+  },
+  {
+   "id": "titicaca",
+   "lon": -69.42,
+   "lat": -15.86,
+   "nombre": {
+    "es": "Agua del Titicaca",
+    "en": "Water of Lake Titicaca"
+   },
+   "obras": [
+    "titicaca"
+   ]
+  },
+  {
+   "id": "cielo",
+   "cielo": true,
+   "nombre": {
+    "es": "Exoplanetas",
+    "en": "Exoplanets"
+   },
+   "obras": [
+    "exoplanetas"
+   ]
+  }
+ ],
+ "nombres": {
+  "rust": "Rust",
+  "java": "Java",
+  "cpp": "C++",
+  "typescript": "TypeScript",
+  "python": "Python",
+  "r": "R",
+  "c": "C",
+  "javascript": "JavaScript",
+  "php": "PHP",
+  "bash": "Bash",
+  "latex": "LaTeX",
+  "node": "Node.js",
+  "spring": "Spring Boot",
+  "dotnet": ".NET",
+  "express": "Express",
+  "django": "Django",
+  "laravel": "Laravel",
+  "celery": "Celery",
+  "redis": "Redis",
+  "postgresql": "PostgreSQL",
+  "mysql": "MySQL",
+  "react": "React",
+  "next": "Next.js",
+  "svelte": "Svelte",
+  "vue": "Vue",
+  "vite": "Vite",
+  "tailwind": "Tailwind",
+  "avalonia": "Avalonia UI",
+  "android": "Android",
+  "pytorch": "PyTorch",
+  "tensorflow": "TensorFlow",
+  "keras": "Keras",
+  "sklearn": "scikit-learn",
+  "opencv": "OpenCV",
+  "pandas": "pandas",
+  "numpy": "NumPy",
+  "jupyter": "Jupyter",
+  "gee": "Earth Engine",
+  "qgis": "QGIS",
+  "nasa": "NASA data",
+  "esp32": "ESP32",
+  "arduino": "Arduino",
+  "debian": "Debian",
+  "arch": "Arch Linux",
+  "nginx": "Nginx",
+  "apache": "Apache",
+  "docker": "Docker",
+  "git": "Git",
+  "actions": "GitHub Actions"
+ },
+ "herramientas": [
+  {
+   "nombre": {
+    "es": "Lenguajes",
+    "en": "Languages"
+   },
+   "piezas": [
+    "rust",
+    "java",
+    "cpp",
+    "typescript",
+    "python",
+    "r",
+    "c",
+    "javascript",
+    "php",
+    "bash",
+    "latex"
+   ]
+  },
+  {
+   "nombre": {
+    "es": "Servidor y datos",
+    "en": "Backend and data"
+   },
+   "piezas": [
+    "node",
+    "spring",
+    "dotnet",
+    "express",
+    "django",
+    "laravel",
+    "celery",
+    "redis",
+    "postgresql",
+    "mysql"
+   ]
+  },
+  {
+   "nombre": {
+    "es": "Interfaz y aplicaciones",
+    "en": "Interface and apps"
+   },
+   "piezas": [
+    "react",
+    "next",
+    "svelte",
+    "vue",
+    "vite",
+    "tailwind",
+    "avalonia",
+    "android"
+   ]
+  },
+  {
+   "nombre": {
+    "es": "Aprendizaje automático",
+    "en": "Machine learning"
+   },
+   "piezas": [
+    "pytorch",
+    "tensorflow",
+    "keras",
+    "sklearn",
+    "opencv",
+    "pandas",
+    "numpy",
+    "jupyter"
+   ]
+  },
+  {
+   "nombre": {
+    "es": "Satélite y sensores",
+    "en": "Satellite and sensors"
+   },
+   "piezas": [
+    "gee",
+    "qgis",
+    "nasa",
+    "esp32",
+    "arduino"
+   ]
+  },
+  {
+   "nombre": {
+    "es": "Infraestructura",
+    "en": "Infrastructure"
+   },
+   "piezas": [
+    "debian",
+    "arch",
+    "nginx",
+    "apache",
+    "docker",
+    "git",
+    "actions"
+   ]
+  }
+ ]
+}
