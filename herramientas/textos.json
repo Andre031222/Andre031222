@@ -4,14 +4,8 @@
       "Richar Andre",
       "Vilca Solorzano"
     ],
-    "portada": "Richar Andre Vilca Solorzano. Lake Titicaca and the Andes, drawn from real elevation data, with an Andean textile border.",
+    "portada": "Richar Andre Vilca Solorzano. Lake Titicaca and the Andes, drawn from real elevation data, with a satellite watching his study areas and an Andean textile border.",
     "lugar": "Puno, Peru, at 3,827 m",
-    "cifras": [
-      "Published papers",
-      "Book",
-      "Under review",
-      "Public systems"
-    ],
     "pila": "Tools I work with",
     "botones": {
       "web": "Interactive profile",
@@ -59,7 +53,7 @@
       "titulo": "Andre's profile in a terminal: research and full-stack development, with his portrait in blue and gold",
       "bloques": [
         [
-          "andre@altiplano",
+          "andre solorzano",
           [
             [
               "Name",
@@ -128,8 +122,8 @@
               "Debian, nginx, Docker"
             ],
             [
-              "Online",
-              "16 public systems"
+              "Systems",
+              "22, 16 open to the public"
             ]
           ]
         ]
@@ -197,21 +191,29 @@
           ]
         ]
       ]
-    }
+    },
+    "zonas": [
+      [
+        "Lake Titicaca",
+        "water clarity"
+      ],
+      [
+        "Andes range",
+        "glacial lakes"
+      ],
+      [
+        "Altiplano",
+        "frost and temperature"
+      ]
+    ]
   },
   "es": {
     "nombre": [
       "Richar Andre",
       "Vilca Solorzano"
     ],
-    "portada": "Richar Andre Vilca Solorzano. El lago Titicaca y los Andes, dibujados con datos reales de elevación, y un borde de tejido andino.",
+    "portada": "Richar Andre Vilca Solorzano. El lago Titicaca y los Andes, dibujados con datos reales de elevación, un satélite que observa sus zonas de estudio y un borde de tejido andino.",
     "lugar": "Puno, Perú, a 3827 m",
-    "cifras": [
-      "Artículos publicados",
-      "Libro",
-      "En revisión",
-      "Sistemas públicos"
-    ],
     "pila": "Herramientas con las que trabajo",
     "botones": {
       "web": "Perfil interactivo",
@@ -259,7 +261,7 @@
       "titulo": "Ficha de Andre en una terminal: investigación y desarrollo full stack, con su retrato en azul y dorado",
       "bloques": [
         [
-          "andre@altiplano",
+          "andre solorzano",
           [
             [
               "Nombre",
@@ -328,8 +330,8 @@
               "Debian, nginx, Docker"
             ],
             [
-              "En línea",
-              "16 sistemas públicos"
+              "Sistemas",
+              "22, 16 abiertos al público"
             ]
           ]
         ]
@@ -397,7 +399,21 @@
           ]
         ]
       ]
-    }
+    },
+    "zonas": [
+      [
+        "Lago Titicaca",
+        "transparencia del agua"
+      ],
+      [
+        "Cordillera",
+        "lagunas glaciares"
+      ],
+      [
+        "Altiplano",
+        "heladas y temperatura"
+      ]
+    ]
   },
   "proyectos": {
     "agroyachay": {

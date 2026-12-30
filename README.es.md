@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/idioma-en-no-dark.svg"><img src="imagenes/idioma-en-no-light.svg" height="32" alt="English"></picture></a> <a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/idioma-es-si-dark.svg"><img src="imagenes/idioma-es-si-light.svg" height="32" alt="Español"></picture></a></p>
 
-<a href="https://ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/portada-es-dark.svg"><img src="imagenes/portada-es-light.svg" width="100%" alt="Richar Andre Vilca Solorzano. El lago Titicaca y los Andes, dibujados con datos reales de elevación, y un borde de tejido andino."></picture></a>
+<a href="https://ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/portada-es-dark.svg"><img src="imagenes/portada-es-light.svg" width="100%" alt="Richar Andre Vilca Solorzano. El lago Titicaca y los Andes, dibujados con datos reales de elevación, un satélite que observa sus zonas de estudio y un borde de tejido andino."></picture></a>
 
 <p align="center">
 <a href="https://ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/boton-web-es-dark.svg"><img src="imagenes/boton-web-es-light.svg" width="264" alt="Perfil interactivo"></picture></a>

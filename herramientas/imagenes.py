@@ -109,8 +109,8 @@ def guardar(nombre, tema, ancho, alto, titulo, cuerpo, defs="", estilo=""):
 def relieve(tema, ancho, centro, base):
     cols, filas, alturas = TERRENO["columnas"], TERRENO["filas"], TERRENO["alturas"]
     angulo, salida = math.radians(-14), ""
-    lejos, cerca = ("#2a1238", "#08080b") if tema == "dark" else ("#f6c48c", "#b8431c")
-    borde_lejos, borde_cerca = ("#d98bff", "#5063e8") if tema == "dark" else ("#fff3df", "#ffd9a8")
+    lejos, cerca = ("#1b1a4e", "#060609") if tema == "dark" else ("#f6c48c", "#b8431c")
+    borde_lejos, borde_cerca = ("#ffab5e", "#4d6bff") if tema == "dark" else ("#fff3df", "#ffd9a8")
     for f in range(0, filas, 2):
         t, puntos, agua = f / (filas - 1), [], []
         for k in range(cols):
@@ -153,44 +153,145 @@ def estacion(x, y, c):
             f'<g transform="translate(0 -152)"><g class="gira"><path d="M-22 0H22"/><circle cx="-24" r="6" fill="{TELA["r"]}" stroke="none"/><circle cx="24" r="6" fill="{TELA["a"]}" stroke="none"/></g></g></g>')
 
 
+def cara(puntos, relleno, extra=""):
+    return f'<path d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in puntos)}Z" fill="{relleno}"{extra}/>'
+
+
+def satelite():
+    azar = random.Random(7)
+    giro, vuelco = math.radians(-32), math.radians(20)
+
+    def ver(x, y, z):
+        x, z = x * math.cos(giro) - z * math.sin(giro), x * math.sin(giro) + z * math.cos(giro)
+        return x, y * math.cos(vuelco) + z * math.sin(vuelco)
+
+    def lamina(origen, u, v, n, m, tonos):
+        def punto(i, j):
+            a, b = i / n, j / m
+            if 0 < i < n:
+                a += azar.uniform(-.3, .3) / n
+            if 0 < j < m:
+                b += azar.uniform(-.3, .3) / m
+            return ver(*(origen[k] + u[k] * a + v[k] * b for k in range(3)))
+        malla, salida = [[punto(i, j) for j in range(m + 1)] for i in range(n + 1)], ""
+        for i in range(n):
+            for j in range(m):
+                q = malla[i][j], malla[i + 1][j], malla[i + 1][j + 1], malla[i][j + 1]
+                for tri in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+                    tono = azar.choice(tonos)
+                    salida += cara(tri, tono, f' stroke="{tono}" stroke-width=".6"')
+        return salida
+
+    dibujo = ""
+    brazo = [ver(30, y, 0) for y in (-8, 8)], ver(62, 0, 0)
+    dibujo += f'<path d="M{brazo[0][0][0]:.1f} {brazo[0][0][1]:.1f}L{brazo[1][0]:.1f} {brazo[1][1]:.1f}L{brazo[0][1][0]:.1f} {brazo[0][1][1]:.1f}" fill="none" stroke="#c9cedb" stroke-width="3"/>'
+    for ala in range(3):
+        x = 62 + ala * 82
+        esquinas = [ver(a, b * .8, -b * .6) for a, b in ((x, -40), (x + 78, -40), (x + 78, 40), (x, 40))]
+        dibujo += cara([(px + 1.5, py + 4) for px, py in esquinas], "#7d8598") + cara(esquinas, "url(#celda)", ' stroke="#dfe4f2" stroke-width="2"')
+        rejas = ""
+        for k in range(1, 8):
+            (x1, y1), (x2, y2) = (ver(x + k * 78 / 8, b * .8, -b * .6) for b in (-40, 40))
+            rejas += f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"
+        for k in range(1, 6):
+            b = -40 + k * 80 / 6
+            (x1, y1), (x2, y2) = (ver(a, b * .8, -b * .6) for a in (x, x + 78))
+            rejas += f"M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}"
+        dibujo += f'<path d="{rejas}" stroke="#93aaff" stroke-width=".8" opacity=".7"/>'
+    borde = [ver(a, b * .8, -b * .6) for a, b in ((62, -40), (304, -40), (304, 40), (62, 40))]
+    recorte = "L".join(f"{x:.1f} {y:.1f}" for x, y in borde)
+    dibujo += f'<clipPath id="ala"><path d="M{recorte}Z"/></clipPath><g clip-path="url(#ala)"><path class="reflejo" d="M-30-90H14L-26 190H-70Z" fill="#fff" opacity=".34"/></g>'
+    oro = ("#ffd34d", "#f4b01c", "#ffe9a3", "#d98c10", "#ffc62e", "#b86a0a")
+    sombra = ("#a35c0c", "#7c430a", "#c67a12", "#8f4f0a", "#5e3208")
+    dibujo += lamina((-30, -46, 30), (60, 0, 0), (0, 92, 0), 5, 7, oro)
+    lado = 30 if ver(30, 0, 30)[0] < ver(30, 0, -30)[0] else -30
+    dibujo += lamina((lado, -46, 30), (0, 0, -60), (0, 92, 0), 4, 7, sombra)
+    dibujo += lamina((-30, -46, 30), (60, 0, 0), (0, 0, -60), 5, 3, ("#fff0c2", "#ffdf80", "#ffd34d")) if vuelco < 0 else ""
+    marco = [ver(*q) for q in ((-30, -46, 30), (30, -46, 30), (30, 46, 30), (-30, 46, 30))]
+    dibujo += cara(marco, "none", ' stroke="#fff3cf" stroke-width="1.500" opacity=".8"')
+    x, y = ver(-2, -12, 30)
+    dibujo += (f'<g transform="translate({x:.1f} {y:.1f})"><ellipse rx="21" ry="23" fill="#e9edf7"/><ellipse rx="17" ry="19" fill="#0a0d1f"/><ellipse rx="13" ry="15" fill="url(#lente)"/><ellipse cx="-4" cy="-6" rx="4" ry="3" fill="#fff" opacity=".85"/></g>')
+    x, y = ver(0, 46, 8)
+    dibujo += f'<path d="M{x - 15:.1f} {y - 1:.1f}H{x + 15:.1f}L{x + 11:.1f} {y + 17:.1f}H{x - 11:.1f}Z" fill="#dfe4f2" stroke="#7d8598"/><ellipse cx="{x:.1f}" cy="{y + 17:.1f}" rx="11" ry="4" fill="#1a2140"/>'
+    x, y = ver(-20, -46, 0)
+    dibujo += f'<path d="M{x:.1f} {y:.1f}v-24" stroke="#c9cedb" stroke-width="2.500"/><path d="M{x - 15:.1f} {y - 33:.1f}Q{x:.1f} {y - 15:.1f} {x + 15:.1f} {y - 33:.1f}Z" fill="#f2f4fa" stroke="#7d8598"/><circle class="luz" cx="{x:.1f}" cy="{y - 38:.1f}" r="3.500" fill="#ff1428"/>'
+    return dibujo
+
+
+def astro(x, y, r, noche):
+    azar = random.Random(11)
+    dibujo = f'<circle cx="{x}" cy="{y}" r="{r * 2.5:.0f}" fill="url(#halo)"/><circle cx="{x}" cy="{y}" r="{r}" fill="url(#esfera)"/>'
+    if not noche:
+        return dibujo
+    dibujo += f'<clipPath id="disco"><circle cx="{x}" cy="{y}" r="{r}"/></clipPath><g clip-path="url(#disco)"><g fill="#8b7f77" opacity=".5" filter="url(#difuso)">'
+    for dx, dy, rx, ry in ((-.35, -.38, .34, .26), (.12, -.42, .22, .18), (.36, -.16, .2, .24), (-.46, .08, .28, .36), (-.1, .22, .22, .16), (.5, .16, .12, .16)):
+        dibujo += f'<ellipse cx="{x + dx * r:.0f}" cy="{y + dy * r:.0f}" rx="{rx * r:.0f}" ry="{ry * r:.0f}"/>'
+    dibujo += "</g>"
+    for _ in range(34):
+        a, d, k = azar.uniform(0, 6.28), azar.uniform(0, .92) ** .6 * r * .95, azar.choice((1.5, 2, 2.6, 4, 6))
+        cx, cy = x + math.cos(a) * d, y + math.sin(a) * d
+        dibujo += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{k}" fill="#776c66" opacity=".45"/><circle cx="{cx + k * .3:.1f}" cy="{cy + k * .3:.1f}" r="{k * .8:.1f}" fill="#fff6e0" opacity=".55"/>'
+    return dibujo + f'</g><circle cx="{x}" cy="{y}" r="{r}" fill="url(#penumbra)"/>'
+
+
+def zona(n, x, y, tono, nombre, detalle, sensor):
+    espera = (-15, -10, -5)[n]
+    izquierda, derecha = x - 66, x + 66
+    dibujo = f'<g class="zona z{n}" style="animation-delay:{espera}s"><path d="M{sensor[0] - 5} {sensor[1]}L{izquierda} {y}L{x - 52} {y + 32}H{x + 84}L{derecha} {y}L{sensor[0] + 5} {sensor[1]}Z" fill="url(#haz{n})"/>'
+    for f in range(3):
+        for k in range(6):
+            cx, cy = izquierda + k * 22 + f * 7, y + f * 11
+            dibujo += f'<path class="celda" style="animation-delay:{espera + (f * 6 + k) * .11:.2f}s" d="M{cx} {cy}h20l6 9h-20Z" fill="{tono}" fill-opacity="{(.95, .6, .8, .45)[(k * 5 + f * 3 + n) % 4]}"/>'
+    largo = max(medir(nombre, 17, MEDIA), medir(detalle, 14, MONO)) + 26
+    lx = min(derecha + 26, 1186 - largo)
+    ly = y + 24 if n == 1 else y - 22
+    if n == 1:
+        lx = x - largo - 78
+    dibujo += (f'<path d="M{izquierda - 8} {y + 2}V{y - 8}h12M{derecha + 4} {y - 8}h12v10" fill="none" stroke="#fff" stroke-width="2.500"/>'
+               f'<rect x="{lx:.0f}" y="{ly}" width="{largo:.0f}" height="50" rx="7" fill="#050507" opacity=".88"/><path d="M{lx:.0f} {ly + 9}v32" stroke="{tono}" stroke-width="5"/>'
+               + texto(nombre, lx + 14, ly + 21, 17, "#ffffff", MEDIA) + texto(detalle, lx + 14, ly + 40, 14, "#dfe4f2", MONO))
+    return dibujo + "</g>"
+
+
 def portada(tema, idioma):
     c, t, ancho, alto, azar = TEMAS[tema], TEXTOS[idioma], 1200, 660, random.Random(2026)
     noche = tema == "dark"
-    cielo = [("0", "#050507"), (".45", "#120818"), (".72", "#4a1a55"), ("1", "#c8441f")] if noche else [("0", "#fbf5ea"), (".5", "#fde2b8"), ("1", "#f79a4a")]
+    zonas = ("#27c4ff", "#2ff0c0", "#ffffff") if noche else ("#0a7dff", "#00a88a", "#ffffff")
+    cielo = [("0", "#030305"), (".3", "#070a24"), (".5", "#1c2c9c"), (".62", "#f0701f"), ("1", "#ffc20e")] if noche else [("0", "#fbf5ea"), (".5", "#fde2b8"), ("1", "#f79a4a")]
     defs = ('<linearGradient id="cielo" x2="0" y2="1">' + "".join(f'<stop offset="{o}" stop-color="{k}"/>' for o, k in cielo) + "</linearGradient>"
             f'<radialGradient id="halo"><stop offset="0" stop-color="{"#ffc20e" if noche else "#ffffff"}" stop-opacity=".55"/><stop offset="1" stop-color="#ffc20e" stop-opacity="0"/></radialGradient>'
             '<linearGradient id="estela"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
-            '<linearGradient id="haz" x2="0" y2="1"><stop offset="0" stop-color="#ffc20e" stop-opacity=".5"/><stop offset="1" stop-color="#ffc20e" stop-opacity="0"/></linearGradient>'
-            '<linearGradient id="barrido"><stop offset="0" stop-color="#ffc20e" stop-opacity="0"/><stop offset=".95" stop-color="#ffc20e" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>'
-            f'<clipPath id="marco"><rect width="{ancho}" height="{alto}" rx="22"/></clipPath>' + tela("tejido", 4.5) + tela("hilo", 3.6))
-    estilo = ("@keyframes brilla{50%{opacity:.15}}@keyframes agua{50%{opacity:.35}}@keyframes rota{to{transform:rotate(360deg)}}@keyframes barre{0%{transform:translateX(-160px)}70%,100%{transform:translateX(1360px)}}"
-              "@keyframes cruza{from{transform:translate(-120px,24px)}to{transform:translate(1320px,-4px)}}"
+            + "".join(f'<linearGradient id="haz{n}" x2="0" y2="1"><stop offset="0" stop-color="{k}" stop-opacity=".75"/><stop offset="1" stop-color="{k}" stop-opacity=".12"/></linearGradient>' for n, k in enumerate(zonas))
+            + '<linearGradient id="celda" x2="1" y2="1"><stop offset="0" stop-color="#3d5bff"/><stop offset=".5" stop-color="#1629a8"/><stop offset="1" stop-color="#0a1250"/></linearGradient>'
+            '<radialGradient id="lente" cx=".35" cy=".3"><stop offset="0" stop-color="#7fd8ff"/><stop offset=".5" stop-color="#2338d6"/><stop offset="1" stop-color="#060a2a"/></radialGradient>'
+            '<filter id="difuso"><feGaussianBlur stdDeviation="4"/></filter>'
+            '<radialGradient id="penumbra" cx=".32" cy=".34" r=".78"><stop offset=".5" stop-color="#030305" stop-opacity="0"/><stop offset="1" stop-color="#030305" stop-opacity=".85"/></radialGradient>'
+            + ('<radialGradient id="esfera" cx=".35" cy=".35"><stop offset="0" stop-color="#fffbee"/><stop offset="1" stop-color="#e3cf9f"/></radialGradient>' if noche else '<radialGradient id="esfera" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd34d"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e8431a"/></radialGradient>')
+            + f'<clipPath id="marco"><rect width="{ancho}" height="{alto}" rx="22"/></clipPath>' + tela("tejido", 4.5) + tela("hilo", 3.6))
+    estilo = ("@keyframes brilla{50%{opacity:.15}}@keyframes agua{50%{opacity:.35}}@keyframes zona{0%,1%{opacity:0}4%,30%{opacity:1}33.300%,100%{opacity:0}}@keyframes reflejo{0%,55%{transform:translateX(0)}90%,100%{transform:translateX(420px)}}"
+              "@keyframes flota{50%{transform:translate(0,-7px) rotate(1.200deg)}}@keyframes orbita{to{stroke-dashoffset:-120}}"
               "@keyframes cae{0%,86%{transform:translate(0,0);opacity:0}88%{opacity:1}96%,100%{transform:translate(-420px,190px);opacity:0}}"
               "@keyframes gira{50%{transform:scaleX(-1)}}@keyframes sube{from{transform:translateY(70px);opacity:0}}@keyframes nube{50%{transform:translateX(46px)}}"
-              ".e{animation:brilla 4s infinite}.agua{animation:agua 5s ease-in-out infinite}.aro{transform-origin:945px 215px;animation:rota 60s linear infinite}.barre{animation:barre 9s linear infinite}.cursor{animation:brilla 1.200s steps(1) infinite}"
-              ".sat{animation:cruza 38s linear infinite}.met{opacity:0;animation:cae 11s infinite}.gira{animation:gira 1.400s ease-in-out infinite}.astro{animation:sube 2.200s -.8s ease-out both}.nube{animation:nube 24s ease-in-out infinite}")
+              ".e{animation:brilla 4s infinite}.agua{animation:agua 5s ease-in-out infinite}.zona,.celda{opacity:0;animation:zona 15s linear infinite}.z0,.z0 .celda{opacity:1}.reflejo{animation:reflejo 9s ease-in-out infinite}.luz{animation:brilla 1s steps(1) infinite}.orbita{animation:orbita 8s linear infinite}.cursor{animation:brilla 1.200s steps(1) infinite}"
+              ".sat{animation:flota 9s ease-in-out infinite}.met{opacity:0;animation:cae 11s infinite}.gira{animation:gira 1.400s ease-in-out infinite}.astro{animation:sube 2.200s -.8s ease-out both}.nube{animation:nube 24s ease-in-out infinite}")
     dibujo = f'<rect width="{ancho}" height="{alto}" fill="url(#cielo)"/>'
     if noche:
         for i in range(170):
             x, y, r = azar.uniform(0, ancho), azar.uniform(0, 1) ** 1.4 * 340, azar.choice((.8, 1, 1.2, 1.8))
+            if (y > 40 and y < 205 and x < 770) or (y > 200 and x < 440):
+                continue
             viva = f' class="e" style="animation-delay:-{azar.uniform(0, 4):.1f}s"' if i % 3 == 0 else ""
             dibujo += f'<circle{viva} cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{"#ffe9a8" if i % 7 == 0 else "#fff"}" opacity="{azar.uniform(.45, 1):.2f}"/>'
         dibujo += '<g class="met"><path d="M1010 40L1130-14" stroke="url(#estela)" stroke-width="3" stroke-linecap="round"/></g>'
     else:
-        for x, y, e in ((760, 70, 1), (1040, 250, .8), (560, 330, .6)):
+        for x, y, e in ((520, 40, .8), (1000, 300, .8), (560, 300, .6)):
             dibujo += f'<g class="nube"><path transform="translate({x} {y}) scale({e})" d="M0 0H150M24-16H120M-30 16H96" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".8"/></g>'
-    dibujo += (f'<g class="astro"><circle cx="945" cy="215" r="210" fill="url(#halo)"/><circle cx="945" cy="215" r="92" fill="{"#ffe9b0" if noche else "#e8501a"}"/>'
-               + ('<g fill="#e2bd6c" opacity=".55"><circle cx="915" cy="190" r="17"/><circle cx="968" cy="238" r="24"/><circle cx="975" cy="172" r="9"/><circle cx="920" cy="252" r="10"/></g>' if noche else "") + "</g>")
-    guia = "#ffc20e" if noche else "#15171e"
-    dibujo += (f'<g fill="none" stroke="{guia}"><g class="aro"><circle cx="945" cy="215" r="116" stroke-width="1.500" stroke-dasharray="3 9"/><circle cx="945" cy="215" r="136" stroke-width="3" stroke-dasharray="92 122"/></g>'
-               '<path d="M945 63v18M945 349v18M793 215h18M1079 215h18" stroke-width="2"/></g>')
+    dibujo += '<g class="astro">' + astro(1088, 112, 74, noche) + "</g>"
+    dibujo += f'<path class="orbita" d="M850-20C790 170 900 300 1230 246" fill="none" stroke="{"#ffc20e" if noche else "#15171e"}" stroke-width="1.500" stroke-dasharray="3 9" opacity=".6"/>'
     dibujo += relieve(tema, ancho, 455, alto)
-    dibujo += '<path class="barre" d="M0 330L90 330L-40 620H-150Z" fill="url(#barrido)"/>'
-    dibujo += (f'<g fill="none" stroke="{TELA["a"]}" stroke-width="2.500"><path d="M590 432v-14h14M676 418h14v14M690 478v14h-14M604 492h-14v-14"/><path d="M640 446v18M631 455h18" stroke-width="2"/></g>'
-               f'<rect x="700" y="418" width="186" height="50" rx="5" fill="#050507" opacity=".8"/>' + texto("Titicaca", 712, 438, 15, TELA["a"], MONO) + texto("15.8 S  69.4 W", 712, 458, 15, "#ffffff", MONO))
-    metal = "#fff" if noche else "#15171e"
-    dibujo += (f'<g class="sat"><path d="M-7 14L-90 330H76L7 14Z" fill="url(#haz)"/><path d="M-9-10H9V12H-9ZM-14 0H14" fill="{metal}" stroke="{metal}" stroke-width="3"/>'
-               f'<path d="M-50-9H-16V9H-50ZM16-9H50V9H16Z" fill="#2338d6" stroke="{metal}" stroke-width="2"/><path d="M-39-9V9M-27-9V9M27-9V9M39-9V9" stroke="{metal}"/></g>')
+    for n, (x, y) in enumerate(((640, 446), (1062, 372), (470, 420))):
+        dibujo += zona(n, x, y, zonas[n], *t["zonas"][n], (850, 306))
+    dibujo += f'<g class="sat" style="transform-origin:850px 240px"><g transform="translate(850 240) rotate(-9)">{satelite()}</g></g>'
     dibujo += texto(t["nombre"][0], 52, 112, 82, c["texto"], GRUESA, -.03) + texto(t["nombre"][1], 52, 190, 82, c["texto"], GRUESA, -.03)
     tinta = c["amarillo"] if noche else c["rojo"]
     for i, (linea, detalle) in enumerate(t["lineas"]):
@@ -198,12 +299,6 @@ def portada(tema, idioma):
         dibujo += (f'<path d="M54 {y}V{y + 44}" stroke="{(tinta, c["cobalto"])[i]}" stroke-width="6"/>'
                    + texto(linea, 74, y + 19, 25, c["texto"], MEDIA) + texto(detalle, 74, y + 42, 17, c["texto"], MONO))
     dibujo += texto(t["lugar"], 54, 366, 17, c["texto"], MONO) + f'<rect class="cursor" x="{60 + medir(t["lugar"], 17, MONO):.0f}" y="352" width="9" height="18" fill="{tinta}"/>'
-    x = 52
-    for valor, nombre, tono in zip(("8", "1", "4", "16"), t["cifras"], ("amarillo", "rojo", "cobalto", "violeta")):
-        largo = max(medir(nombre, 18, MEDIA), 60) + 40
-        dibujo += (f'<rect x="{x}" y="488" width="{largo:.0f}" height="98" rx="14" fill="{c["fondo"]}" fill-opacity="{.86 if noche else .94}" stroke="{c["borde"]}"/>'
-                   + texto(valor, x + 20, 540, 46, c[tono], GRUESA) + texto(nombre, x + 20, 569, 18, c["texto"], MEDIA))
-        x += largo + 12
     dibujo += estacion(1128, 622, dict(texto=TELA["b"])) + persona(990, 622, tema)
     dibujo += f'<rect y="619" width="{ancho}" height="41" fill="url(#tejido)"/><path d="M0 619H{ancho}" stroke="{TELA["a"]}" stroke-width="3"/>'
     guardar(f"portada-{idioma}", tema, ancho, alto, t["portada"], f'<g clip-path="url(#marco)">{dibujo}</g>', defs, estilo)
