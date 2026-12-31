@@ -19,24 +19,22 @@ Estudio el clima, el agua y el campo del Altiplano con datos de satélite, y con
 Busco una **maestría o un doctorado directo** donde continuar este trabajo.
 
 - **Investigación:** aprendizaje automático con datos de `Sentinel-2`, `Landsat` y `NASA` sobre heladas, desbordes de lagunas glaciares, calidad del agua y astrofísica, con código abierto y reproducible en los artículos publicados
-- **Desarrollo full stack:** sistemas institucionales completos: servidor, interfaz, base de datos e infraestructura
+- **Desarrollo full stack:** aplicaciones web completas: servidor, interfaz, base de datos e infraestructura
 - **Lenguajes principales:** `Rust`, `Java`, `C++`, `Node.js` y `TypeScript`, con servidores en Spring Boot, Jakarta EE, .NET, Express, Django y Laravel
 - **Herramientas de escritorio y para dispositivos** en `macOS`, `Linux` y `Windows`
 
 ## Logros
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-es-dark.svg"><img src="imagenes/logros-es-light.svg" width="100%" alt="Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, tres proyectos de código abierto y cinco sistemas para la UNA Puno."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/logros-es-dark.svg"><img src="imagenes/logros-es-light.svg" width="100%" alt="Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: tres programas de código abierto, dos con artículo en SoftwareX y uno en Informatica."></picture>
 
 ## Lo que aporto
 
 Problemas reales, lo que encontramos o construimos y dónde usarlo. Cada franja es un enlace.
 
 <a href="https://doi.org/10.1109/ACCESS.2026.3767067"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-alpacas-es-dark.svg"><img src="imagenes/aporte-alpacas-es-light.svg" width="100%" alt="82 %. Fotos repetidas que inflan los resultados. Esa parte de la prueba ya tenía copia en el entrenamiento. Abrimos 517 fotos auditadas."></picture></a>
-<a href="https://faperu.ftorres.org"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-faperu-es-dark.svg"><img src="imagenes/aporte-faperu-es-light.svg" width="100%" alt="221/221. Las encuestas del Perú, bien ponderadas. Diez fuentes oficiales en R. Reproduce las 221 cifras del INEI con que se comparó."></picture></a>
 <a href="https://agroyachay.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-agroyachay-es-dark.svg"><img src="imagenes/aporte-agroyachay-es-light.svg" width="100%" alt="ESP32. Decidir en la chacra con datos propios. Sensores de campo y modelos de lenguaje abiertos que funcionan en el lugar."></picture></a>
 <a href="https://citae.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-citae-es-dark.svg"><img src="imagenes/aporte-citae-es-light.svg" width="100%" alt="[1]. Una IA que muestra de dónde sacó cada frase. Cada respuesta lleva al pasaje del artículo que la respalda."></picture></a>
 <a href="https://signanywhere.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-dnie-es-dark.svg"><img src="imagenes/aporte-dnie-es-light.svg" width="100%" alt="5,7 %. El DNI electrónico casi no se usa para entrar a la web. Solo ese porcentaje de 140 profesionales lo había hecho. Creamos un programa para facilitarlo."></picture></a>
-<a href="https://cero.ginit.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/aporte-cero-es-dark.svg"><img src="imagenes/aporte-cero-es-light.svg" width="100%" alt="0. Un framework de Java hecho en Puno. Cero dependencias en ejecución. Mueve el portal de la FINESI y otros sistemas universitarios."></picture></a>
 
 ## Investigación
 
@@ -100,35 +98,6 @@ Por qué en el Perú se usa el DNI electrónico para firmar documentos y casi nu
 | **[hpc-runtime-prediction](https://github.com/rntvargas/hpc-runtime-prediction)** | Predicción del tiempo de ejecución y ahorro de energía en la supercomputadora NREL Eagle *(coautor)* · [DOI](https://doi.org/10.31449/inf.v50i15.15344) | <img src="imagenes/insignia-publicado-es.svg" height="26" alt="Publicado"> |
 
 </details>
-
-### Sistemas en producción
-
-<sub>Sistemas reales que diseño, construyo y mantengo. Los 16 primeros tienen enlace y están en línea; el código de CITAE y AgroYachay es abierto.</sub>
-
-| Sistema | Qué hace | Hecho con |
-|---|---|---|
-| <img src="imagenes/logos/cero.png" width="28" height="28" align="center" alt=""> **[Cero](https://cero.ginit.dev)** | Framework web para Java con servidor HTTP propio y sin dependencias en ejecución; varios sistemas de esta tabla funcionan con él | Java 25 |
-| <img src="imagenes/logos/faperu.png" width="28" height="28" align="center" alt=""> **[faperu](https://faperu.ftorres.org)** | Las encuestas y censos oficiales del Perú, listos para descargar, ponderar y analizar, con [Fred Torres-Cruz](https://github.com/frdtorres) | R · Svelte |
-| <img src="imagenes/logos/jxmvc.png" width="28" height="28" align="center" alt=""> **[JxMVC](https://jxmvc.ginit.dev)** | Framework MVC para Jakarta EE, seguro por defecto y en un solo JAR | Java 25 · Jakarta EE |
-| <img src="imagenes/logos/citae.png" width="28" height="28" align="center" alt=""> **[CITAE](https://citae.ginit.dev)** | Plataforma académica para descubrir, leer, verificar, citar y compartir literatura científica, con IA | Node.js · React 19 · PostgreSQL 17 |
-| <img src="imagenes/logos/agroyachay.png" width="28" height="28" align="center" alt=""> **[AgroYachay](https://agroyachay.ginit.dev)** | Sensores de campo y un modelo de lenguaje que ayudan a decidir al agricultor andino | TypeScript · Rust · C++ · ESP32 |
-| <img src="imagenes/logos/itera.png" width="28" height="28" align="center" alt=""> **[Itera](https://itera.ginit.dev)** | Aprender a programar con problemas y concursos | TypeScript · Rust |
-| <img src="imagenes/logos/signanywhere.png" width="28" height="28" align="center" alt=""> **[SignAnywhere](https://signanywhere.ginit.dev)** | Firma digital de PDF, portable, para Windows, macOS y Linux | JavaScript |
-| <img src="imagenes/logos/pagui.png" width="28" height="28" align="center" alt=""> **[Pagui](https://pagui.ginit.dev)** | Punto de venta, inventario y facturación electrónica SUNAT para negocios peruanos | Rust · PostgreSQL 17 |
-| <img src="imagenes/logos/colmena.svg" width="28" height="28" align="center" alt=""> **[Colmena](https://colmena.ginit.dev)** | Carpetas compartidas en tiempo real para equipos de personas y agentes de IA | Rust · Svelte · Tauri · PostgreSQL 17 |
-| <img src="imagenes/logos/zamasu.svg" width="28" height="28" align="center" alt=""> **[ZAMASU](https://sune.ginit.dev)** · SUNEDU API | Verificación de grados y títulos en el registro de SUNEDU: API REST + SSE, portal web y extensión de Chrome | Express · Next.js 16 · PostgreSQL 17 |
-| <img src="imagenes/logos/markov.png" width="28" height="28" align="center" alt=""> **[Markov](https://markov.ginit.dev)** · FINESI | Gestión de la investigación: perfiles CTI Vitae/RENACYT verificables, editor LaTeX colaborativo y reportes académicos | Java 21 · Spring Boot 3 · React |
-| <img src="imagenes/logos/finesi.png" width="28" height="28" align="center" alt=""> **[Portal FINESI](https://finesi.pe)** · UNA Puno | Portal de la Facultad de Ingeniería Estadística e Informática, en español e inglés: carrera, docentes, admisión, investigación y noticias | **Cero** · Java 25 · Next.js 16 · PostgreSQL 17 |
-| <img src="imagenes/logos/finesi.png" width="28" height="28" align="center" alt=""> **[Dirección de Escuela](https://direccion.finesi.pe)** · FINESI | Gestión académica de la Escuela: horarios, cursos, trámites y comunicados | **Cero** · Java 25 · Next.js 16 · PostgreSQL 17 |
-| <img src="imagenes/logos/finesi.png" width="28" height="28" align="center" alt=""> **[Egresados](https://egresados.finesi.pe)** · FINESI | Seguimiento y directorio profesional de egresados | **Cero** · Java 25 · Next.js 16 · PostgreSQL 17 |
-| <img src="imagenes/logos/finesi.png" width="28" height="28" align="center" alt=""> **[IIICCD](https://iiiccd.finesi.pe)** · UNA Puno | Instituto de Investigación en Inteligencia Computacional y Ciencia de Datos: líneas, integrantes y producción científica | **Cero** · Java 25 · Next.js 16 · PostgreSQL 17 |
-| <img src="imagenes/logos/finesi.png" width="28" height="28" align="center" alt=""> **[Consejo de Facultad](https://consejo.finesi.pe)** · FINESI | Actas, rendición de cuentas y buzón estudiantil | **JxMVC** · Java 25 · React · PostgreSQL 17 |
-| **Centro de Idiomas** · UNAJ | Matrícula con RENIEC, pagos, aula virtual, notas y certificados verificables por QR | **Cero** · Java 25 · React 19 · PostgreSQL 17 |
-| **Reprovisión V7** · UNALM | Gestión de hatos lecheros: carga de reportes mensuales, motor en pandas que coincide con R celda por celda, paneles por rol y reportes en PDF | Django · Celery · Next.js 16 · PostgreSQL 17 |
-| **SIEP-UNAJ** · UNAJ | Entrevistas de admisión al posgrado | Spring Boot 3 · Svelte 4 · PostgreSQL |
-| **Citas Médicas** · UNA Puno | Reserva y gestión de citas médicas universitarias | React · Express · PostgreSQL |
-| **BioGest** | Control biométrico de asistencia universitaria | C# · .NET 10 · Avalonia · PostgreSQL |
-| **Stockia** | Gestión de inventario: productos, movimientos, alertas y reportes | Laravel 12 · Filament 4 · PostgreSQL |
 
 ### Herramientas
 

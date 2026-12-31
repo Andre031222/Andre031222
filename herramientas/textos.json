@@ -101,7 +101,7 @@
             ],
             [
               "Backend",
-              "Cero, Spring Boot, Express, Django"
+              "Spring Boot, Express, Django"
             ],
             [
               "Frontend",
@@ -116,15 +116,15 @@
               "Debian, nginx, Docker"
             ],
             [
-              "Systems",
-              "22, 16 open to the public"
+              "Published",
+              "3 programs with a paper"
             ]
           ]
         ]
       ]
     },
     "logros": {
-      "titulo": "Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: 16 systems online, two original frameworks, three open-source projects and five systems for UNA Puno.",
+      "titulo": "Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: three open-source programs, two with a paper in SoftwareX and one in Informatica.",
       "grupos": [
         [
           "Research",
@@ -160,27 +160,21 @@
           [
             [
               "diamante",
-              "16",
-              "Online",
-              "systems"
-            ],
-            [
-              "oro",
-              "2",
-              "Frameworks",
-              "Cero and JxMVC"
-            ],
-            [
-              "oro",
               "3",
               "Open source",
               "public code"
             ],
             [
+              "oro",
+              "2",
+              "SoftwareX",
+              "papers"
+            ],
+            [
               "cobre",
-              "5",
-              "UNA Puno",
-              "systems in use"
+              "1",
+              "Informatica",
+              "CITAE paper"
             ]
           ]
         ]
@@ -303,7 +297,7 @@
             ],
             [
               "Servidor",
-              "Cero, Spring Boot, Express, Django"
+              "Spring Boot, Express, Django"
             ],
             [
               "Interfaz",
@@ -318,15 +312,15 @@
               "Debian, nginx, Docker"
             ],
             [
-              "Sistemas",
-              "22, 16 abiertos al público"
+              "Publicado",
+              "3 programas con artículo"
             ]
           ]
         ]
       ]
     },
     "logros": {
-      "titulo": "Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, tres proyectos de código abierto y cinco sistemas para la UNA Puno.",
+      "titulo": "Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: tres programas de código abierto, dos con artículo en SoftwareX y uno en Informatica.",
       "grupos": [
         [
           "Investigación",
@@ -362,27 +356,21 @@
           [
             [
               "diamante",
-              "16",
-              "En línea",
-              "sistemas"
-            ],
-            [
-              "oro",
-              "2",
-              "Frameworks",
-              "Cero y JxMVC"
-            ],
-            [
-              "oro",
               "3",
               "Abiertos",
               "código público"
             ],
             [
+              "oro",
+              "2",
+              "SoftwareX",
+              "artículos"
+            ],
+            [
               "cobre",
-              "5",
-              "UNA Puno",
-              "sistemas en uso"
+              "1",
+              "Informatica",
+              "artículo de CITAE"
             ]
           ]
         ]
@@ -507,22 +495,6 @@
         "Machine learning"
       ]
     },
-    "faperu": {
-      "linea": "ambas",
-      "cifra": "221/221",
-      "logo": "faperu.png",
-      "nombre": "faperu",
-      "es": [
-        "Las encuestas del Perú, bien ponderadas",
-        "Diez fuentes oficiales en R. Reproduce las 221 cifras del INEI con que se comparó.",
-        "Datos abiertos"
-      ],
-      "en": [
-        "Peru's surveys, correctly weighted",
-        "Ten official sources in R. It reproduces all 221 INEI figures it was checked against.",
-        "Open data"
-      ]
-    },
     "agroyachay": {
       "linea": "ambas",
       "cifra": "ESP32",
@@ -572,22 +544,6 @@
         "Peru's electronic ID is hardly used to log in",
         "Only that share of 140 professionals had done it. We built software to make it easier.",
         "Digital identity"
-      ]
-    },
-    "cero": {
-      "linea": "desarrollo",
-      "cifra": "0",
-      "logo": "cero.png",
-      "nombre": "Cero",
-      "es": [
-        "Un framework de Java hecho en Puno",
-        "Cero dependencias en ejecución. Mueve el portal de la FINESI y otros sistemas universitarios.",
-        "Desarrollo full stack"
-      ],
-      "en": [
-        "A Java framework made in Puno",
-        "Zero runtime dependencies. It runs the FINESI portal and other university systems.",
-        "Full-stack development"
       ]
     }
   }
