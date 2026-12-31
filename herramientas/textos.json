@@ -20,17 +20,11 @@
     },
     "resultados": {
       "titulos": [
-        "A map can look better than it is",
         "Simple can win too"
       ],
       "notas": [
-        "422 comparisons of the same model, tested in two ways",
         "Error when forecasting next month’s temperature"
       ],
-      "arriba": "49 did not lose accuracy",
-      "abajo": "373 looked better than they were",
-      "ejex": "R² with the usual random test",
-      "ejey": "R² in new places",
       "metodos": [
         "Linear regression",
         "Forest",
@@ -130,7 +124,7 @@
       ]
     },
     "logros": {
-      "titulo": "Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: 16 systems online, two original frameworks, five open-source projects and five systems for UNA Puno.",
+      "titulo": "Research milestones: one Q1 paper, seven documents in Scopus, three papers as first author and one book. Development milestones: 16 systems online, two original frameworks, three open-source projects and five systems for UNA Puno.",
       "grupos": [
         [
           "Research",
@@ -178,7 +172,7 @@
             ],
             [
               "oro",
-              "5",
+              "3",
               "Open source",
               "public code"
             ],
@@ -228,17 +222,11 @@
     },
     "resultados": {
       "titulos": [
-        "Un mapa puede parecer mejor de lo que es",
         "Lo sencillo también gana"
       ],
       "notas": [
-        "422 comparaciones del mismo modelo, probado de dos formas",
         "Error al pronosticar la temperatura del mes siguiente"
       ],
-      "arriba": "49 no perdieron precisión",
-      "abajo": "373 parecían mejores de lo que eran",
-      "ejex": "R² con la prueba habitual, al azar",
-      "ejey": "R² en lugares nuevos",
       "metodos": [
         "Regresión lineal",
         "Bosque",
@@ -338,7 +326,7 @@
       ]
     },
     "logros": {
-      "titulo": "Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, cinco proyectos de código abierto y cinco sistemas para la UNA Puno.",
+      "titulo": "Logros en investigación: un artículo Q1, siete documentos en Scopus, tres artículos como primer autor y un libro. En desarrollo: 16 sistemas en línea, dos frameworks propios, tres proyectos de código abierto y cinco sistemas para la UNA Puno.",
       "grupos": [
         [
           "Investigación",
@@ -386,7 +374,7 @@
             ],
             [
               "oro",
-              "5",
+              "3",
               "Abiertos",
               "código público"
             ],
@@ -448,38 +436,6 @@
         "es": "Busca, lee y cita artículos, y muestra el pasaje que respalda cada afirmación."
       }
     },
-    "cero": {
-      "nombre": "Cero",
-      "logo": "cero.png",
-      "icono": null,
-      "tono": "rojo",
-      "lenguaje": "Java",
-      "color": "#e76f00",
-      "sello": {
-        "en": "cero.ginit.dev",
-        "es": "cero.ginit.dev"
-      },
-      "texto": {
-        "en": "Web framework for Java 25 with its own HTTP server and zero dependencies.",
-        "es": "Framework web para Java 25 con servidor HTTP propio y sin dependencias."
-      }
-    },
-    "faperu": {
-      "nombre": "faperu",
-      "logo": "faperu.png",
-      "icono": null,
-      "tono": "violeta",
-      "lenguaje": "R",
-      "color": "#198ce7",
-      "sello": {
-        "en": "With Fred Torres-Cruz",
-        "es": "Con Fred Torres-Cruz"
-      },
-      "texto": {
-        "en": "Peru’s official surveys and censuses, ready to analyse in R.",
-        "es": "Las encuestas y censos oficiales del Perú, listos para analizar en R."
-      }
-    },
     "agrocommish": {
       "nombre": "AgroCommish",
       "logo": null,
@@ -494,22 +450,6 @@
       "texto": {
         "en": "Flashes, configures and tests ESP32 farm sensors in batches.",
         "es": "Graba, configura y prueba por lotes sensores agrícolas ESP32."
-      }
-    },
-    "jxmvc": {
-      "nombre": "JxMVC",
-      "logo": "jxmvc.png",
-      "icono": null,
-      "tono": "cobalto",
-      "lenguaje": "Java",
-      "color": "#e76f00",
-      "sello": {
-        "en": "jxmvc.ginit.dev",
-        "es": "jxmvc.ginit.dev"
-      },
-      "texto": {
-        "en": "Secure-by-default MVC framework for Jakarta EE in a single JAR.",
-        "es": "Framework MVC para Jakarta EE, seguro por defecto y en un solo JAR."
       }
     }
   },
@@ -549,39 +489,6 @@
     }
   },
   "aportes": {
-    "mapas": {
-      "linea": "investigacion",
-      "cifra": "373/422",
-      "nombre": "spatial-cv",
-      "es": [
-        "Muchos mapas hechos con IA parecen mejores de lo que son",
-        "En 373 de 422 comparaciones, el acierto baja al probar en lugares nuevos.",
-        "Aprendizaje automático"
-      ],
-      "en": [
-        "Many AI-made maps look better than they are",
-        "In 373 of 422 comparisons, accuracy drops when tested in new places.",
-        "Machine learning"
-      ]
-    },
-    "lagos": {
-      "linea": "investigacion",
-      "cifra": {
-        "es": "27 lagos",
-        "en": "27 lakes"
-      },
-      "nombre": "titicaca",
-      "es": [
-        "Dos satélites no ven el mismo lago",
-        "Landsat y Sentinel-2 siguen dando medidas distintas sobre el agua, aun armonizados.",
-        "Satélites"
-      ],
-      "en": [
-        "Two satellites do not see the same lake",
-        "Landsat and Sentinel-2 still measure water differently, even once harmonized.",
-        "Satellites"
-      ]
-    },
     "alpacas": {
       "linea": "investigacion",
       "cifra": {

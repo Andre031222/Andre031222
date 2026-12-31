@@ -422,25 +422,11 @@ def proyectos(tema, idioma):
 
 def resultados(tema, idioma):
     c, t, cuerpo = TEMAS[tema], TEXTOS[idioma]["resultados"], ""
-    for i in (0, 1):
-        x = i * 608
-        cuerpo += panel(x, 0, 592, 660, c) + texto(t["titulos"][i], x + 26, 48, 26, c["texto"], MEDIA) + parrafo(t["notas"][i], x + 26, 78, 18, c["tenue"], 540, 24)
-    x0, x1, y0, y1 = 82, 560, 588, 124
-    px = lambda v: x0 + (v + .5) / 1.5 * (x1 - x0)
-    py = lambda v: y0 - (max(v, -.5) + .5) / 1.5 * (y0 - y1)
-    cuerpo += f'<path d="M{px(-.5):.1f} {py(-.5):.1f}L{px(1):.1f} {py(1):.1f}V{y0}Z" fill="{c["rojo"]}" fill-opacity=".1"/>'
-    for v in (-.5, 0, .5, 1):
-        cuerpo += f'<path d="M{x0} {py(v):.1f}H{x1}" stroke="{c["guia"]}"/>' + texto(f"{v:.1f}", x0 - 10, py(v) + 6, 16, c["tenue"], ancla="f") + texto(f"{v:.1f}", px(v), y0 + 24, 16, c["tenue"], ancla="m")
-    for i, (a, b, *_) in enumerate(RESULTADOS["comparaciones"]):
-        cuerpo += f'<circle class="q" style="animation-delay:{(a + .5) * .8:.2f}s" cx="{px(a):.1f}" cy="{py(b):.1f}" r="4.500" fill="{c["rojo"] if a > b else c["cobalto"]}" fill-opacity=".62"/>'
-    cuerpo += f'<path d="M{px(-.5):.1f} {py(-.5):.1f}L{px(1):.1f} {py(1):.1f}" stroke="{c["texto"]}" stroke-width="2"/>'
-    cuerpo += f'<circle cx="{x0 + 18}" cy="142" r="6" fill="{c["cobalto"]}"/>' + texto(t["arriba"], x0 + 32, 148, 17, c["texto"], MEDIA)
-    cuerpo += f'<circle cx="{x0 + 18}" cy="170" r="6" fill="{c["rojo"]}"/>' + texto(t["abajo"], x0 + 32, 176, 17, c["texto"], MEDIA)
-    cuerpo += texto(t["ejex"], (x0 + x1) / 2, y0 + 52, 17, c["tenue"], ancla="m")
-    cuerpo += f'<g transform="translate(30 {(y0 + y1) / 2}) rotate(-90)">{texto(t["ejey"], 0, 0, 17, c["tenue"], ancla="m")}</g>'
-    e0, e1, arriba, paso = 752, 1160, 166, 38
+    cuerpo += panel(0, 0, 592, 660, c) + texto(t["titulos"][0], 26, 48, 26, c["texto"], MEDIA) + parrafo(t["notas"][0], 26, 78, 18, c["tenue"], 540, 24)
+    y0 = 588
+    e0, e1, arriba, paso = 144, 552, 166, 38
     ex = lambda v: e0 + (v - .3) / .5 * (e1 - e0)
-    x = 634
+    x = 26
     for k, nombre in enumerate(t["metodos"]):
         cuerpo += simbolo(k, x + 6, 118, c) + texto(nombre, x + 19, 124, 16.500, c["texto"], MEDIA)
         x += medir(nombre, 16.500, MEDIA) + 40
@@ -452,7 +438,7 @@ def resultados(tema, idioma):
         cuerpo += f'<path d="M{ex(min(valores)):.1f} {y}H{ex(max(valores)):.1f}" stroke="{c["borde"]}" stroke-width="7" stroke-linecap="round"/>'
         cuerpo += "".join(simbolo(k, ex(valores[k]), y, c) for k in (3, 1, 2, 0))
     cuerpo += texto(t["error"], (e0 + e1) / 2, y0 + 52, 17, c["tenue"], ancla="m")
-    guardar(f"resultados-{idioma}", tema, 1200, 660, t["titulos"][0], cuerpo, "", "@keyframes sale{from{opacity:0}}.q{animation:sale .5s both}")
+    guardar(f"resultados-{idioma}", tema, 592, 660, t["titulos"][0], cuerpo)
 
 
 def simbolo(k, x, y, c):
